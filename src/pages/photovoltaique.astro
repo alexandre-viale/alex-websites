@@ -1,12 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Placeholder from '../components/Placeholder.astro';
-import fsiLogo from '../assets/logos/fsi-logo.png';
 
 const services = [
   { title: 'Étude solaire', text: 'Analyse de l’ensoleillement, dimensionnement de la centrale, simulation de production sur 25 ans, projection des aides applicables.' },
@@ -137,16 +135,8 @@ const serviceJsonLd = {
               sans intermédiaire.
             </p>
           </div>
-          <figure class="e-partner-logo">
-            <Image
-              src={fsiLogo}
-              alt="Logo de French Solar Industrie (FSI), partenaire fabricant photovoltaïque d’Eurêka"
-              widths={[280, 420, 560]}
-              sizes="(min-width: 1024px) 40vw, 70vw"
-              loading="lazy"
-              format="webp"
-              quality={90}
-            />
+          <figure class="e-signature__visual">
+            <Placeholder caption="Panneaux FSI sur toiture, photo à venir" ratio="4/5" />
           </figure>
         </div>
       </div>
