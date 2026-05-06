@@ -1,0 +1,41 @@
+---
+import logoWhiteYellow from '../assets/logos/eureka-logo-white-yellow.png';
+const year = new Date().getFullYear();
+---
+
+<footer class="e-footer">
+  <div class="e-container">
+    <div class="e-footer__grid">
+      <div>
+        <img
+          src={logoWhiteYellow.src}
+          alt="Eurêka, la maîtrise du climat"
+          width={logoWhiteYellow.width}
+          height={logoWhiteYellow.height}
+          class="e-footer__logo"
+        />
+        <p class="e-footer__manifesto">Une expertise. Un devis. Une installation.</p>
+      </div>
+      <div>
+        <p class="e-footer__col-title">Nos pôles</p>
+        <ul class="e-footer__list">
+          <li><a href="/pompe-a-chaleur">Pompe à chaleur</a></li>
+          <li><a href="/climatisation">Climatisation</a></li>
+          <li><a href="/photovoltaique">Photovoltaïque</a></li>
+          <li><a href="/plomberie">Plomberie & rénovation</a></li>
+          <li><a href="/contrat-de-suivi">Contrat de suivi</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="e-footer__col-title">La maison</p>
+        <ul class="e-footer__list">
+          <li><a href="/atelier">L’atelier</a></li>
+          <li><a href="/chantiers">Chantiers signés</a></li>
+          <li><a href="/contact">Nous écrire</a></li>
+          <li><a href="/mentions-legales">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="e-footer__bottom">© {year} Eurêka. Tous droits réservés.</p>
+  </div>
+</footer>

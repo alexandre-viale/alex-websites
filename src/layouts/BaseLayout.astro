@@ -1,0 +1,84 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'Eurêka, pompe à chaleur et climatisation à Marseille',
+  description = "Artisan certifié à Marseille. Pompe à chaleur, climatisation, photovoltaïque. Une expertise, un devis, une installation.",
+  ogImage = '/og-default.jpg',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HVACBusiness',
+  '@id': `${Astro.site}#business`,
+  name: 'Eurêka',
+  alternateName: 'Eurêka, la maîtrise du climat',
+  description,
+  url: Astro.site?.toString(),
+  telephone: '{À confirmer client}',
+  email: '{À confirmer client}',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '{À confirmer client}',
+    addressLocality: 'Marseille',
+    postalCode: '{À confirmer client}',
+    addressRegion: 'Bouches-du-Rhône',
+    addressCountry: 'FR',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Marseille' },
+    { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône' },
+  ],
+  serviceType: ['Pompe à chaleur', 'Climatisation', 'Photovoltaïque', 'Plomberie', 'Rénovation énergétique'],
+  priceRange: '€€€',
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'QualiPV 36 (CAPEB)' },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'CAP Chauffagiste' },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'BP Froid' },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href={canonical} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />
+    <meta property="og:site_name" content="Eurêka" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site).toString()} />
+
+    <meta name="theme-color" content="#191D46" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

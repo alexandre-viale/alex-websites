@@ -1,0 +1,51 @@
+---
+import heroPhoto from '../assets/photos/daikin-citronnier.jpeg';
+---
+
+<section class="e-hero">
+  <div class="e-container">
+    <div class="e-hero__grid">
+      <div class="e-hero__inner">
+        <span class="e-hero__eyebrow">Artisan certifié · Maîtrise du climat à Marseille</span>
+        <h1 class="e-hero__title">
+          Le climat se maîtrise.<br />
+          <em>L’art aussi.</em>
+        </h1>
+        <div class="e-hero__ornament" aria-hidden="true">
+          <span class="e-hero__ornament__diamond"></span>
+          <span class="e-hero__ornament__line"></span>
+          <span class="e-hero__ornament__diamond e-hero__ornament__diamond--small"></span>
+          <span class="e-hero__ornament__line"></span>
+          <span class="e-hero__ornament__diamond"></span>
+        </div>
+        <p class="e-hero__lead">
+          Pompe à chaleur, climatisation, photovoltaïque : trois métiers, une seule
+          exigence. Que la technique se fasse oublier, et qu’il ne reste que le confort.
+        </p>
+        <div class="e-hero__actions">
+          <a href="/contact" class="e-btn e-btn--primary e-btn--lg">
+            Demander une étude
+            <span class="e-btn__chevron" aria-hidden="true">→</span>
+          </a>
+          <a href="#chantiers" class="e-btn e-btn--secondary e-btn--lg">
+            Voir nos chantiers
+          </a>
+        </div>
+      </div>
+      <figure class="e-hero__visual">
+        <div class="e-hero__visual__frame">
+          <img
+            src={heroPhoto.src}
+            alt="Console de climatisation Daikin intégrée sous une fenêtre cintrée à Marseille, vue sur jardin avec citronnier"
+            width={heroPhoto.width}
+            height={heroPhoto.height}
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="e-hero__visual__caption">
+          Console Daikin, intégration discrète sous fenêtre cintrée.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

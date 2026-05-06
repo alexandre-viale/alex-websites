@@ -1,0 +1,56 @@
+---
+const qualifications = [
+  { label: 'QualiPV 36', status: 'Obtenue' },
+  { label: 'QualiPAC', status: 'En cours' },
+  { label: 'CAP Chauffagiste', status: 'Obtenu' },
+  { label: 'BP Froid', status: 'Obtenu' },
+];
+
+const stats = [
+  { figure: '7', suffix: 'ans', label: 'd’expérience PAC' },
+  { figure: '5', suffix: '+', label: 'marques de climatisation' },
+  { figure: '1', suffix: '/an', label: 'mise à jour des compétences' },
+];
+---
+
+<section class="e-section">
+  <div class="e-container">
+    <header class="e-section-header">
+      <span class="e-section-header__eyebrow">Qualifications & expertise</span>
+      <h2 class="e-section-header__title">Des labels qui engagent.</h2>
+      <p class="e-section-header__subtitle">
+        Certifications obtenues, formations annuelles, ambassadeur des grandes marques.
+      </p>
+      <hr class="e-section-header__rule" />
+    </header>
+
+    <div class="e-ledger">
+      <div class="e-ledger__col">
+        <p class="e-ledger__col-title">Qualifications</p>
+        <ul class="e-ledger__list">
+          {qualifications.map((q) => (
+            <li class="e-ledger__row">
+              <span class="e-ledger__row-label">{q.label}</span>
+              <span class={`e-ledger__row-status ${q.status === 'En cours' ? 'is-pending' : ''}`}>
+                {q.status}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="e-ledger__col">
+        <p class="e-ledger__col-title">Expertise en chiffres</p>
+        <ul class="e-ledger__list">
+          {stats.map((s) => (
+            <li class="e-ledger__row e-ledger__row--stat">
+              <span class="e-ledger__row-figure">
+                {s.figure}<span class="e-ledger__row-suffix">{s.suffix}</span>
+              </span>
+              <span class="e-ledger__row-meta">{s.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

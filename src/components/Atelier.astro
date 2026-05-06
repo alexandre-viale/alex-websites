@@ -1,0 +1,28 @@
+---
+import portrait from '../assets/photos/artisan-portrait.jpeg';
+---
+
+<section class="e-section e-section--alt">
+  <div class="e-container">
+    <div class="e-atelier">
+      <figure class="e-atelier__portrait">
+        <img
+          src={portrait.src}
+          alt="L’artisan Eurêka sur un chantier à Marseille"
+          width={portrait.width}
+          height={portrait.height}
+          loading="lazy"
+        />
+      </figure>
+      <div class="e-atelier__content">
+        <span class="e-section-header__eyebrow">L’atelier</span>
+        <h2 class="e-atelier__title">Un seul interlocuteur, du devis à la mise en service.</h2>
+        <p class="e-atelier__lead">
+          Pas d’intermédiaire, pas de sous-traitance non annoncée. Vous parlez à
+          l’artisan qui chiffre, qui installe et qui assure le suivi.
+        </p>
+        <a href="/atelier" class="e-link">Découvrir l’atelier</a>
+      </div>
+    </div>
+  </div>
+</section>
