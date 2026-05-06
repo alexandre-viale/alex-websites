@@ -23,7 +23,8 @@ export default defineConfig({
           item.changefreq = 'monthly';
         } else if (
           item.url.includes('/plomberie') ||
-          item.url.includes('/contrat-de-suivi')
+          item.url.includes('/contrat-de-suivi') ||
+          item.url.includes('/chantiers')
         ) {
           item.priority = 0.8;
           item.changefreq = 'monthly';

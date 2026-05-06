@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Placeholder from '../components/Placeholder.astro';
+import daikinPhoto from '../assets/photos/daikin-citronnier.jpeg';
+import altechPhoto from '../assets/photos/altech-exterieur.jpeg';
+import bathroomPhoto from '../assets/photos/salle-de-bain-renovee.jpeg';
+
+interface Chantier {
+  caption: string;
+  pole: 'Climatisation' | 'Pompe à chaleur' | 'Photovoltaïque' | 'Plomberie & rénovation';
+  alt: string;
+  image?: ImageMetadata;
+}
+
+const chantiers: Chantier[] = [
+  {
+    caption: 'Console Daikin, intégration sous fenêtre cintrée',
+    pole: 'Climatisation',
+    alt: 'Console de climatisation Daikin intégrée sous une fenêtre cintrée à Aubagne',
+    image: daikinPhoto,
+  },
+  {
+    caption: 'Unité extérieure Altech, fixation murale soignée',
+    pole: 'Climatisation',
+    alt: 'Unité extérieure Altech sur supports muraux à Marseille',
+    image: altechPhoto,
+  },
+  {
+    caption: 'Rénovation complète de salle de bain',
+    pole: 'Plomberie & rénovation',
+    alt: 'Salle de bain rénovée à Aubagne, carrelage clair et robinetterie noire',
+    image: bathroomPhoto,
+  },
+  {
+    caption: 'Pompe à chaleur Saunier Duval, photo à venir',
+    pole: 'Pompe à chaleur',
+    alt: 'Installation de pompe à chaleur',
+  },
+  {
+    caption: 'Centrale photovoltaïque FSI, photo à venir',
+    pole: 'Photovoltaïque',
+    alt: 'Installation photovoltaïque',
+  },
+];
+---
+
+<BaseLayout
+  title="Chantiers signés à Aubagne | Eurêka, réalisations en pompe à chaleur, climatisation et photovoltaïque"
+  description="Galerie des chantiers signés Eurêka : pompe à chaleur, climatisation, photovoltaïque, plomberie et rénovation, sur Aubagne, Marseille et le Var."
+>
+  <Nav />
+  <Breadcrumbs items={[
+    { label: 'Accueil', href: '/' },
+    { label: 'Chantiers signés' },
+  ]} />
+  <main>
+    <section class="e-pole-hero">
+      <div class="e-container">
+        <div class="e-pole-hero__inner" style="max-width: 720px; margin-inline: auto; text-align: center; align-items: center;">
+          <span class="e-hero__eyebrow" style="align-self: center;">Chantiers signés</span>
+          <h1 class="e-pole-hero__title">
+            La preuve<br /><em>par l’installation.</em>
+          </h1>
+          <p class="e-pole-hero__lead" style="text-align: center; margin-inline: auto;">
+            Quelques réalisations récentes, où l’intégration prime sur la démonstration technique.
+            Goulottes minimisées, finitions soignées, chantiers propres : la signature Eurêka.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-section--alt">
+      <div class="e-container">
+        <div class="e-chantiers-row">
+          {chantiers.map((c) => (
+            <article class="e-chantier">
+              <div class="e-chantier__media">
+                {c.image ? (
+                  <Image
+                    src={c.image}
+                    alt={c.alt}
+                    widths={[320, 480, 640]}
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    loading="lazy"
+                    format="webp"
+                    quality={80}
+                  />
+                ) : (
+                  <Placeholder caption="Photo à venir" ratio="4/5" />
+                )}
+              </div>
+              <div class="e-chantier__meta">
+                <span class="e-chantier__pole">{c.pole}</span>
+                <p class="e-chantier__caption">{c.caption}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section">
+      <div class="e-container e-container--narrow" style="text-align: center;">
+        <p class="e-section-header__subtitle" style="margin-inline: auto;">
+          La galerie s’étoffe au fil des chantiers livrés. Si vous souhaitez voir
+          des références sur un type d’installation spécifique avant de me contacter,
+          n’hésitez pas à m’écrire.
+        </p>
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .e-chantier__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .e-chantier__pole {
+    font-family: var(--font-sans);
+    font-size: var(--fs-overline);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--ls-widest);
+    text-transform: uppercase;
+    color: var(--color-amber);
+  }
+</style>
