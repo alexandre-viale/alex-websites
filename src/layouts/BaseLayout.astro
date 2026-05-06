@@ -125,5 +125,23 @@ const localBusinessJsonLd = {
   </head>
   <body>
     <slot />
+    <script is:inline>
+      (() => {
+        if (!('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const targets = document.querySelectorAll(
+          '.e-section .e-section-header, .e-pillars-mosaic .e-pillar, .e-chantiers-row .e-chantier, .e-chantiers-mosaic .e-chantier, .e-timeline__step, .e-ledger__col, .e-faq__item, .e-signature__content, .e-signature__visual, .e-atelier__portrait, .e-atelier__content, .e-stat, .e-contact__card'
+        );
+        const obs = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              obs.unobserve(entry.target);
+            }
+          }
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        targets.forEach((el) => obs.observe(el));
+      })();
+    </script>
   </body>
 </html>

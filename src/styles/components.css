@@ -1410,3 +1410,57 @@
   font-size: var(--fs-body-sm);
   color: var(--color-text-muted);
 }
+
+/* ============================================================
+   SCROLL REVEAL (CSS-only, IntersectionObserver via inline JS)
+   Pas de display:none → DOM toujours rempli pour le SEO
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .e-section .e-section-header,
+  .e-pillars-mosaic .e-pillar,
+  .e-chantiers-row .e-chantier,
+  .e-chantiers-mosaic .e-chantier,
+  .e-timeline__step,
+  .e-ledger__col,
+  .e-faq__item,
+  .e-signature__content,
+  .e-signature__visual,
+  .e-atelier__portrait,
+  .e-atelier__content,
+  .e-stat,
+  .e-contact__card {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 700ms var(--ease-out);
+    will-change: opacity, transform;
+  }
+  .is-revealed {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  /* Stagger discret pour les groupes de cards */
+  .e-pillars-mosaic .e-pillar:nth-child(2) { transition-delay: 80ms; }
+  .e-pillars-mosaic .e-pillar:nth-child(3) { transition-delay: 160ms; }
+  .e-pillars-mosaic .e-pillar:nth-child(4) { transition-delay: 240ms; }
+  .e-chantiers-row .e-chantier:nth-child(2) { transition-delay: 80ms; }
+  .e-chantiers-row .e-chantier:nth-child(3) { transition-delay: 160ms; }
+  .e-chantiers-row .e-chantier:nth-child(4) { transition-delay: 240ms; }
+  .e-chantiers-row .e-chantier:nth-child(5) { transition-delay: 320ms; }
+  .e-timeline__step:nth-child(2) { transition-delay: 100ms; }
+  .e-timeline__step:nth-child(3) { transition-delay: 200ms; }
+  .e-timeline__step:nth-child(4) { transition-delay: 300ms; }
+  .e-stat:nth-child(2) { transition-delay: 80ms; }
+  .e-stat:nth-child(3) { transition-delay: 160ms; }
+  .e-faq__item:nth-child(2) { transition-delay: 60ms; }
+  .e-faq__item:nth-child(3) { transition-delay: 120ms; }
+  .e-faq__item:nth-child(4) { transition-delay: 180ms; }
+  .e-faq__item:nth-child(5) { transition-delay: 240ms; }
+  .e-contact__card:nth-child(2) { transition-delay: 80ms; }
+  .e-contact__card:nth-child(3) { transition-delay: 160ms; }
+  .e-signature__visual { transition-delay: 120ms; }
+  .e-atelier__content { transition-delay: 120ms; }
+}
