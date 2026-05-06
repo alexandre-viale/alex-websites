@@ -21,6 +21,12 @@ export default defineConfig({
         ) {
           item.priority = 0.9;
           item.changefreq = 'monthly';
+        } else if (
+          item.url.includes('/plomberie') ||
+          item.url.includes('/contrat-de-suivi')
+        ) {
+          item.priority = 0.8;
+          item.changefreq = 'monthly';
         } else if (item.url.includes('/mentions-legales')) {
           item.priority = 0.2;
           item.changefreq = 'yearly';
