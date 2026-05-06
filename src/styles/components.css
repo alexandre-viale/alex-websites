@@ -1242,3 +1242,169 @@
   .e-chantiers-row { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
 }
 .e-chantiers-row .e-chantier__media { aspect-ratio: 4/5; }
+
+/* ============================================================
+   PAGES DÉDIÉES (pôles, atelier, contact)
+   ============================================================ */
+
+/* Hero pôle : split content + visual, plus aéré que le hero home */
+.e-pole-hero {
+  padding: var(--space-10) 0 var(--space-9);
+  background: var(--color-bg);
+}
+.e-pole-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .e-pole-hero__grid { grid-template-columns: 1fr 1fr; gap: var(--space-9); }
+}
+.e-pole-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 560px;
+}
+.e-pole-hero__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.015em;
+  color: var(--color-navy);
+  margin: 0;
+  text-wrap: balance;
+}
+.e-pole-hero__title em {
+  font-style: italic;
+  font-weight: var(--fw-regular);
+  color: var(--color-amber);
+}
+.e-pole-hero__lead {
+  font-family: var(--font-serif);
+  font-size: var(--fs-body-lg);
+  font-style: italic;
+  line-height: var(--lh-normal);
+  color: var(--color-text-muted);
+  max-inline-size: var(--measure-md);
+}
+.e-pole-hero__visual {
+  margin: 0;
+  overflow: hidden;
+}
+.e-pole-hero__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 3/4;
+  object-position: center 25%;
+}
+
+/* Texte de paragraphe long (page atelier) */
+.e-text-paragraph {
+  font-family: var(--font-serif);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text);
+  margin: 0 0 var(--space-5);
+  max-inline-size: var(--measure-lg);
+}
+
+/* FAQ accordion sobre */
+.e-faq {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+.e-faq__item {
+  border-bottom: 1px solid var(--color-border);
+}
+.e-faq__question {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  color: var(--color-navy);
+  padding: var(--space-5) 0;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-5);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.e-faq__question::-webkit-details-marker { display: none; }
+.e-faq__question::after {
+  content: '+';
+  font-family: var(--font-serif);
+  font-size: 1.5em;
+  color: var(--color-gold);
+  flex-shrink: 0;
+  transition: transform var(--dur-base) var(--ease-out);
+  font-weight: var(--fw-regular);
+}
+.e-faq__item[open] .e-faq__question::after {
+  transform: rotate(45deg);
+}
+.e-faq__question:hover { color: var(--color-amber); }
+.e-faq__answer {
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-muted);
+  padding: 0 0 var(--space-6);
+  margin: 0;
+  max-inline-size: var(--measure-lg);
+}
+
+/* Cartes contact */
+.e-contact {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .e-contact { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+}
+.e-contact__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-7);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-gold);
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base);
+}
+.e-contact__card:hover:not(.e-contact__card--static) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.e-contact__icon { color: var(--color-amber); stroke-width: 1.5; }
+.e-contact__label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-overline);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.e-contact__value {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  color: var(--color-navy);
+  line-height: var(--lh-snug);
+}
+.e-contact__meta {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+}

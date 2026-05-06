@@ -1,0 +1,217 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Placeholder from '../components/Placeholder.astro';
+import daikinPhoto from '../assets/photos/daikin-citronnier.jpeg';
+
+const brands = ['Saunier Duval', 'Vaillant'];
+
+const services = [
+  { title: 'Installation', text: 'Étude thermique, dimensionnement, pose et mise en service. Une seule équipe du devis à l’allumage.' },
+  { title: 'Entretien', text: 'Contrôle annuel obligatoire pour les PAC > 4 kW. Optimisation des performances, prolongation de la durée de vie.' },
+  { title: 'Dépannage', text: 'Intervention rapide en cas de panne. Diagnostic précis, réparation ou remplacement de pièces.' },
+];
+
+const faq = [
+  {
+    q: 'Quel est le coût d’une pompe à chaleur ?',
+    a: 'Une PAC air-eau pour une maison individuelle représente entre 8 000 et 18 000 € installation comprise, selon la puissance et la configuration. MaPrimeRénov\u202F\' et les CEE peuvent couvrir une partie significative.',
+  },
+  {
+    q: 'Quelles aides sont disponibles ?',
+    a: 'MaPrimeRénov\u202F\', les Certificats d\'Économies d\'Énergie (CEE), l\'éco-PTZ et la TVA réduite à 5,5 % sont cumulables sous conditions. Je vous accompagne dans le montage du dossier.',
+  },
+  {
+    q: 'Pourquoi Saunier Duval et Vaillant ?',
+    a: 'Ces deux marques m\'offrent un référencement ambassadeur, garantissant l\'accès direct au support technique constructeur, des délais d\'approvisionnement courts et une continuité de pièces sur plusieurs années.',
+  },
+  {
+    q: 'Combien de temps dure une installation ?',
+    a: 'Une installation standard est réalisée en deux à trois jours sur site, après une étude préalable. Le délai entre signature du devis et mise en service est d\'environ un mois.',
+  },
+  {
+    q: 'Faut-il un entretien obligatoire ?',
+    a: 'Oui, un contrôle annuel est légalement requis pour toute PAC dont la puissance dépasse 4 kW. Je propose un contrat de suivi qui couvre l\'entretien et un dépannage prioritaire.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Installation, entretien et dépannage de pompe à chaleur',
+  name: 'Pompe à chaleur à Aubagne',
+  description: 'Installation, entretien et dépannage de pompes à chaleur Saunier Duval et Vaillant. Statut ambassadeur, sept ans d’expérience.',
+  provider: { '@id': `${Astro.site}#business` },
+  areaServed: [
+    { '@type': 'City', name: 'Aubagne' },
+    { '@type': 'City', name: 'Marseille' },
+    { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône' },
+    { '@type': 'AdministrativeArea', name: 'Var' },
+  ],
+  brand: brands.map((b) => ({ '@type': 'Brand', name: b })),
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'EUR',
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      minPrice: 8000,
+      maxPrice: 18000,
+      priceCurrency: 'EUR',
+    },
+  },
+};
+---
+
+<BaseLayout
+  title="Pompe à chaleur à Aubagne | Eurêka, ambassadeur Saunier Duval & Vaillant"
+  description="Installation, entretien et dépannage de pompes à chaleur à Aubagne, Marseille et alentours. Ambassadeur Saunier Duval et Vaillant, sept ans d’expérience."
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
+  <Nav />
+  <Breadcrumbs items={[
+    { label: 'Accueil', href: '/' },
+    { label: 'Pompe à chaleur' },
+  ]} />
+  <main>
+    <section class="e-pole-hero">
+      <div class="e-container">
+        <div class="e-pole-hero__grid">
+          <div class="e-pole-hero__inner">
+            <span class="e-hero__eyebrow">Pôle 1 · Maîtrise du climat</span>
+            <h1 class="e-pole-hero__title">
+              Pompe à chaleur à Aubagne,<br /><em>installée comme on accorde un instrument.</em>
+            </h1>
+            <p class="e-pole-hero__lead">
+              Ambassadeur Saunier Duval et Vaillant depuis sept ans. Étude, installation, entretien et dépannage,
+              avec le soin du détail qui fait ma signature.
+            </p>
+            <div class="e-hero__actions">
+              <a href="/contact" class="e-btn e-btn--primary e-btn--lg">
+                Demander une étude
+                <span class="e-btn__chevron" aria-hidden="true">→</span>
+              </a>
+              <a href="#faq" class="e-btn e-btn--secondary e-btn--lg">Questions fréquentes</a>
+            </div>
+          </div>
+          <figure class="e-pole-hero__visual">
+            <Placeholder caption="Installation pompe à chaleur, photo à venir" ratio="3/4" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-section--alt">
+      <div class="e-container">
+        <header class="e-section-header">
+          <span class="e-section-header__eyebrow">Mon approche</span>
+          <h2 class="e-section-header__title">Une PAC bien installée vieillit bien.</h2>
+          <p class="e-section-header__subtitle">
+            La performance d’une pompe à chaleur dépend autant du matériel que de l’installation.
+            Mauvais dimensionnement, raccords approximatifs, intégration négligée :
+            la facture arrive plus tard, en consommation et en confort.
+          </p>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-pillars-mosaic">
+          {services.map((s) => (
+            <article class="e-pillar e-pillar--compact">
+              <h3 class="e-pillar__title">{s.title}</h3>
+              <p class="e-pillar__text">{s.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section">
+      <div class="e-container">
+        <div class="e-signature__grid">
+          <div class="e-signature__content">
+            <span class="e-section-header__eyebrow">Statut ambassadeur</span>
+            <h2 class="e-signature__title">Saunier Duval &amp; Vaillant.</h2>
+            <p class="e-signature__lead">
+              Sept ans de partenariat exclusif sur la pompe à chaleur. Ce statut me donne un accès direct
+              au support technique constructeur, à une logistique pièces prioritaire, et à des produits
+              que je connais mieux que quiconque.
+            </p>
+            <ul class="e-signature__list">
+              {brands.map((b) => (
+                <li><span class="e-signature__bullet" aria-hidden="true"></span>{b}</li>
+              ))}
+            </ul>
+          </div>
+          <figure class="e-signature__visual">
+            <Image
+              src={daikinPhoto}
+              alt="Détail d’une installation thermique soignée à Marseille"
+              widths={[400, 600, 900]}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              loading="lazy"
+              format="webp"
+              quality={82}
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="e-section e-section--alt">
+      <div class="e-container">
+        <header class="e-section-header e-section-header--centered">
+          <span class="e-section-header__eyebrow">Questions fréquentes</span>
+          <h2 class="e-section-header__title">Pompe à chaleur, l’essentiel à savoir.</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-faq">
+          {faq.map(({ q, a }) => (
+            <details class="e-faq__item">
+              <summary class="e-faq__question">{q}</summary>
+              <p class="e-faq__answer">{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section">
+      <div class="e-container">
+        <header class="e-section-header e-section-header--centered">
+          <span class="e-section-header__eyebrow">Voir aussi</span>
+          <h2 class="e-section-header__title">Mes autres pôles</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+        <div class="e-pillars-mosaic">
+          <a href="/climatisation" class="e-pillar e-pillar--compact" style="text-decoration: none;">
+            <h3 class="e-pillar__title">Climatisation</h3>
+            <p class="e-pillar__text">Multi-marques, intégration soignée, conseil neutre.</p>
+            <span class="e-link">Découvrir ce pôle</span>
+          </a>
+          <a href="/photovoltaique" class="e-pillar e-pillar--compact" style="text-decoration: none;">
+            <h3 class="e-pillar__title">Photovoltaïque</h3>
+            <p class="e-pillar__text">Partenariat FSI, certifié QualiPV 36, suivi sur 25 ans.</p>
+            <span class="e-link">Découvrir ce pôle</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+  <Footer />
+</BaseLayout>

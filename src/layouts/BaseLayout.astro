@@ -7,12 +7,16 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
 }
 
 const {
-  title = 'Eurêka, pompe à chaleur et climatisation à Marseille',
-  description = "Artisan certifié à Marseille. Pompe à chaleur, climatisation, photovoltaïque. Une expertise, un devis, une installation.",
+  title = 'Eurêka, pompe à chaleur et climatisation à Aubagne',
+  description = "Artisan certifié à Aubagne. Pompe à chaleur, climatisation, photovoltaïque sur Marseille, Aubagne et le Var. Une expertise, un devis, une installation.",
   ogImage = '/og-default.jpg',
+  noindex = false,
+  jsonLd = [],
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
@@ -27,7 +31,15 @@ const localBusinessJsonLd = {
   description,
   url: Astro.site?.toString(),
   email: 'eureka.climat@gmail.com',
-  telephone: '{À récupérer fiche Google}',
+  telephone: '+33662989858',
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '18:00',
+    },
+  ],
   founder: { '@type': 'Person', name: 'Anthony Barbieri' },
   identifier: { '@type': 'PropertyValue', propertyID: 'SIREN', value: '930306386' },
   address: {
@@ -39,17 +51,20 @@ const localBusinessJsonLd = {
     addressCountry: 'FR',
   },
   areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône (13)' },
+    { '@type': 'AdministrativeArea', name: 'Var (83)' },
     { '@type': 'City', name: 'Marseille' },
     { '@type': 'City', name: 'Allauch' },
-    { '@type': 'City', name: 'Plan-de-Cuques' },
     { '@type': 'City', name: 'Aubagne' },
-    { '@type': 'City', name: 'La Penne-sur-Huveaune' },
-    { '@type': 'City', name: 'Gémenos' },
-    { '@type': 'City', name: 'Carnoux-en-Provence' },
+    { '@type': 'City', name: 'La Ciotat' },
     { '@type': 'City', name: 'Cassis' },
-    { '@type': 'City', name: 'Roquevaire' },
-    { '@type': 'City', name: 'Auriol' },
-    { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône' },
+    { '@type': 'City', name: 'Plan-de-Cuques' },
+    { '@type': 'City', name: 'Gémenos' },
+    { '@type': 'City', name: 'Hyères' },
+    { '@type': 'City', name: 'Toulon' },
+    { '@type': 'City', name: 'La Seyne-sur-Mer' },
+    { '@type': 'City', name: 'Bandol' },
+    { '@type': 'City', name: 'Sanary-sur-Mer' },
   ],
   serviceType: ['Pompe à chaleur', 'Climatisation', 'Photovoltaïque', 'Plomberie', 'Rénovation énergétique'],
   priceRange: '€€€',
@@ -67,7 +82,12 @@ const localBusinessJsonLd = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="format-detection" content="telephone=yes" />
+    <meta name="author" content="Eurêka, Anthony Barbieri" />
+
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
 
     <title>{title}</title>
@@ -79,6 +99,9 @@ const localBusinessJsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eurêka, la maîtrise du climat" />
     <meta property="og:site_name" content="Eurêka" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -89,6 +112,9 @@ const localBusinessJsonLd = {
     <meta name="theme-color" content="#191D46" />
 
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
+    {jsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body>
     <slot />
