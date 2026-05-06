@@ -1464,3 +1464,21 @@
   .e-signature__visual { transition-delay: 120ms; }
   .e-atelier__content { transition-delay: 120ms; }
 }
+
+/* Logo partenaire (FSI, etc.) : centré dans son conteneur, fond ivoire */
+.e-partner-logo {
+  margin: 0;
+  padding: var(--space-9) var(--space-7);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.e-partner-logo img {
+  display: block;
+  max-width: 280px;
+  width: 100%;
+  height: auto;
+}
