@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import daikinPhoto from '../assets/photos/daikin-citronnier.jpeg';
 import altechPhoto from '../assets/photos/altech-exterieur.jpeg';
 import bathroomPhoto from '../assets/photos/salle-de-bain-renovee.jpeg';
@@ -15,45 +16,49 @@ import bathroomPhoto from '../assets/photos/salle-de-bain-renovee.jpeg';
       <hr class="e-section-header__rule" />
     </header>
 
-    <div class="e-chantiers-mosaic">
-      <a href="/chantiers" class="e-chantier e-chantier--feature">
+    <div class="e-chantiers-row">
+      <a href="/chantiers" class="e-chantier">
         <div class="e-chantier__media">
-          <img
-            src={bathroomPhoto.src}
+          <Image
+            src={bathroomPhoto}
             alt="Salle de bain rénovée à Marseille, carrelage clair et robinetterie noire"
-            width={bathroomPhoto.width}
-            height={bathroomPhoto.height}
+            widths={[320, 480, 640]}
+            sizes="(min-width: 768px) 33vw, 100vw"
             loading="lazy"
+            format="webp"
+            quality={80}
           />
         </div>
         <p class="e-chantier__caption">Rénovation complète de salle de bain</p>
       </a>
-      <div class="e-chantiers-mosaic__col">
-        <a href="/chantiers" class="e-chantier">
-          <div class="e-chantier__media">
-            <img
-              src={daikinPhoto.src}
-              alt="Console de climatisation Daikin sous fenêtre cintrée à Marseille"
-              width={daikinPhoto.width}
-              height={daikinPhoto.height}
-              loading="lazy"
-            />
-          </div>
-          <p class="e-chantier__caption">Console Daikin, intégration sous fenêtre cintrée</p>
-        </a>
-        <a href="/chantiers" class="e-chantier">
-          <div class="e-chantier__media">
-            <img
-              src={altechPhoto.src}
-              alt="Unité extérieure Altech sur supports muraux, finition soignée"
-              width={altechPhoto.width}
-              height={altechPhoto.height}
-              loading="lazy"
-            />
-          </div>
-          <p class="e-chantier__caption">Unité extérieure Altech, fixation soignée</p>
-        </a>
-      </div>
+      <a href="/chantiers" class="e-chantier">
+        <div class="e-chantier__media">
+          <Image
+            src={daikinPhoto}
+            alt="Console de climatisation Daikin sous fenêtre cintrée à Marseille"
+            widths={[320, 480, 640]}
+            sizes="(min-width: 768px) 33vw, 100vw"
+            loading="lazy"
+            format="webp"
+            quality={80}
+          />
+        </div>
+        <p class="e-chantier__caption">Console Daikin, intégration sous fenêtre cintrée</p>
+      </a>
+      <a href="/chantiers" class="e-chantier">
+        <div class="e-chantier__media">
+          <Image
+            src={altechPhoto}
+            alt="Unité extérieure Altech sur supports muraux, finition soignée"
+            widths={[320, 480, 640]}
+            sizes="(min-width: 768px) 33vw, 100vw"
+            loading="lazy"
+            format="webp"
+            quality={80}
+          />
+        </div>
+        <p class="e-chantier__caption">Unité extérieure Altech, fixation soignée</p>
+      </a>
     </div>
 
     <div class="e-chantiers-cta">

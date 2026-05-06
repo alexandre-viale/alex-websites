@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import heroPhoto from '../assets/photos/daikin-citronnier.jpeg';
 ---
 
@@ -34,12 +35,15 @@ import heroPhoto from '../assets/photos/daikin-citronnier.jpeg';
       </div>
       <figure class="e-hero__visual">
         <div class="e-hero__visual__frame">
-          <img
-            src={heroPhoto.src}
+          <Image
+            src={heroPhoto}
             alt="Console de climatisation Daikin intégrée sous une fenêtre cintrée à Marseille, vue sur jardin avec citronnier"
-            width={heroPhoto.width}
-            height={heroPhoto.height}
+            widths={[480, 720, 1024, 1280]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            loading="eager"
             fetchpriority="high"
+            format="webp"
+            quality={82}
           />
         </div>
         <figcaption class="e-hero__visual__caption">

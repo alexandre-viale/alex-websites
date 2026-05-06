@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import portrait from '../assets/photos/artisan-portrait.jpeg';
 ---
 
@@ -6,12 +7,14 @@ import portrait from '../assets/photos/artisan-portrait.jpeg';
   <div class="e-container">
     <div class="e-atelier">
       <figure class="e-atelier__portrait">
-        <img
-          src={portrait.src}
-          alt="L’artisan Eurêka sur un chantier à Marseille"
-          width={portrait.width}
-          height={portrait.height}
+        <Image
+          src={portrait}
+          alt="Anthony Barbieri, artisan Eurêka, sur un chantier à Marseille"
+          widths={[320, 480, 720]}
+          sizes="(min-width: 768px) 40vw, 100vw"
           loading="lazy"
+          format="webp"
+          quality={82}
         />
       </figure>
       <div class="e-atelier__content">

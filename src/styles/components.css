@@ -1171,3 +1171,74 @@
   margin: 0;
   max-inline-size: var(--measure-md);
 }
+
+/* ============================================================
+   FIXES v2 (Astro polish)
+   ============================================================ */
+
+/* Pillar feature : centrer le contenu verticalement (la card est plus haute) */
+.e-pillar--feature {
+  justify-content: center;
+}
+
+/* Stretch des cards compactes pour matcher la feature */
+.e-pillars-mosaic__col .e-pillar { height: 100%; }
+
+/* Nav : CTA plus compact (le full editorial 52px est trop lourd dans la nav) */
+.e-nav__cta.e-btn {
+  padding: var(--space-3) var(--space-5);
+  min-height: 40px;
+  font-size: var(--fs-body-sm);
+}
+
+/* Nav : ajustement alignement vertical */
+.e-nav__inner { align-items: center; }
+.e-nav__menu { align-self: center; }
+.e-nav__list { align-items: center; }
+.e-nav__link { display: inline-block; }
+
+/* Bouton primary : plus de présence (filet or intérieur, hover lift, chevron renforcé) */
+.e-btn--primary {
+  position: relative;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition:
+    background-color var(--dur-base) var(--ease-standard),
+    color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+}
+.e-btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(239, 203, 60, 0.25);
+  pointer-events: none;
+  transition: border-color var(--dur-base) var(--ease-standard);
+}
+.e-btn--primary:hover::before {
+  border-color: rgba(239, 203, 60, 0.55);
+}
+.e-btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(25, 29, 70, 0.18);
+}
+.e-btn--primary .e-btn__chevron {
+  font-size: 1.25em;
+  font-weight: var(--fw-medium);
+}
+
+/* Chantiers : aussi stretch les compacts */
+.e-chantiers-mosaic__col .e-chantier { height: 100%; }
+.e-chantiers-mosaic__col .e-chantier__media { height: 100%; aspect-ratio: auto; min-height: 200px; }
+
+/* Chantiers row : 3 cards alignées (override mosaic) */
+.e-chantiers-row {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .e-chantiers-row { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+}
+.e-chantiers-row .e-chantier__media { aspect-ratio: 4/5; }

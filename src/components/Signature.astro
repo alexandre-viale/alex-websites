@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import altechPhoto from '../assets/photos/altech-exterieur.jpeg';
 ---
 
@@ -28,12 +29,14 @@ import altechPhoto from '../assets/photos/altech-exterieur.jpeg';
         </ul>
       </div>
       <figure class="e-signature__visual">
-        <img
-          src={altechPhoto.src}
+        <Image
+          src={altechPhoto}
           alt="Unité extérieure de climatisation Altech, fixation murale soignée à Marseille"
-          width={altechPhoto.width}
-          height={altechPhoto.height}
+          widths={[400, 600, 900]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           loading="lazy"
+          format="webp"
+          quality={82}
         />
       </figure>
     </div>

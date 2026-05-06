@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import logoWhiteYellow from '../assets/logos/eureka-logo-white-yellow.png';
 const year = new Date().getFullYear();
 ---
@@ -7,11 +8,14 @@ const year = new Date().getFullYear();
   <div class="e-container">
     <div class="e-footer__grid">
       <div>
-        <img
-          src={logoWhiteYellow.src}
+        <Image
+          src={logoWhiteYellow}
           alt="Eurêka, la maîtrise du climat"
-          width={logoWhiteYellow.width}
-          height={logoWhiteYellow.height}
+          widths={[220, 440]}
+          sizes="220px"
+          loading="lazy"
+          format="webp"
+          quality={90}
           class="e-footer__logo"
         />
         <p class="e-footer__manifesto">Une expertise. Un devis. Une installation.</p>

@@ -1,11 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import logoNavyGold from '../assets/logos/eureka-logo-navy-gold.png';
 ---
 
 <header class="e-nav">
   <div class="e-container e-nav__inner">
     <a href="/" class="e-nav__logo" aria-label="Eurêka, accueil">
-      <img src={logoNavyGold.src} alt="" width={logoNavyGold.width} height={logoNavyGold.height} />
+      <Image src={logoNavyGold} alt="" widths={[200, 300, 400]} sizes="220px" loading="eager" format="webp" quality={90} />
     </a>
     <nav class="e-nav__menu" aria-label="Navigation principale">
       <ul class="e-nav__list">
