@@ -26,12 +26,14 @@ const localBusinessJsonLd = {
   '@type': 'HVACBusiness',
   '@id': `${Astro.site}#business`,
   name: 'Eurêka',
-  legalName: 'S.A.S. Eurêka',
+  legalName: 'S.A.S.U. Eurêka',
   alternateName: 'Eurêka, la maîtrise du climat',
   description,
   url: Astro.site?.toString(),
   email: 'eureka.climat@gmail.com',
   telephone: '+33662989858',
+  vatID: 'FR56930306386',
+  foundingDate: '2024-06-07',
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -41,7 +43,12 @@ const localBusinessJsonLd = {
     },
   ],
   founder: { '@type': 'Person', name: 'Anthony Barbieri' },
-  identifier: { '@type': 'PropertyValue', propertyID: 'SIREN', value: '930306386' },
+  identifier: [
+    { '@type': 'PropertyValue', propertyID: 'SIREN', value: '930306386' },
+    { '@type': 'PropertyValue', propertyID: 'SIRET', value: '93030638600010' },
+    { '@type': 'PropertyValue', propertyID: 'RCS', value: '930306386 R.C.S. Marseille' },
+    { '@type': 'PropertyValue', propertyID: 'NAF', value: '43.22B' },
+  ],
   address: {
     '@type': 'PostalAddress',
     streetAddress: '516 Chemin de Saint-Jean',
