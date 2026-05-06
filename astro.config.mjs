@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://eureka-energie.fr',
+  site: 'https://eureka-climat.fr',
   integrations: [
     sitemap({
       changefreq: 'monthly',
@@ -11,7 +11,7 @@ export default defineConfig({
       lastmod: new Date(),
       i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR' } },
       serialize(item) {
-        if (item.url === 'https://eureka-energie.fr/') {
+        if (item.url === 'https://eureka-climat.fr/') {
           item.priority = 1.0;
           item.changefreq = 'weekly';
         } else if (
