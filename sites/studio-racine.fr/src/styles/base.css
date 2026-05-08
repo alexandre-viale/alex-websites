@@ -103,3 +103,42 @@ img, picture, video {
 .r-link:focus-visible::after {
   transform: scaleX(1);
 }
+
+/* Duotone-ish image treatment — knocks saturation down + slight contrast bump
+   so all stock photos read as one curated set. Subtle, not heavy. */
+.r-img-duotone {
+  filter: contrast(1.06) saturate(0.78) brightness(0.97);
+  transition: filter var(--transition);
+}
+.r-img-duotone:hover,
+:hover > .r-img-duotone {
+  filter: contrast(1.04) saturate(0.95) brightness(1);
+}
+
+/* Decorative section anchor numbers — italic Cormorant, terracotta, low opacity */
+.r-anchor {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--fs-anchor);
+  line-height: 0.85;
+  color: var(--color-terracotta);
+  opacity: 0.12;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.r-anchor.is-top-left { top: var(--space-4); left: var(--content-pad); }
+.r-anchor.is-top-right { top: var(--space-4); right: var(--content-pad); }
+.r-anchor.is-cream { color: var(--color-cream); opacity: 0.18; }
+
+/* Editorial section divider — terracotta hairline */
+.r-divider {
+  display: block;
+  width: 56px;
+  height: 1px;
+  background: var(--color-terracotta);
+  border: 0;
+  margin: 0 0 var(--space-3);
+}

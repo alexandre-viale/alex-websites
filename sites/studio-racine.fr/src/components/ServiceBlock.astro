@@ -18,9 +18,9 @@ const isRemote = typeof image === "string";
 <section class:list={["r-svc", `is-${side}`]}>
   <figure class="r-svc__media">
     {isRemote ? (
-      <img src={image} alt={alt} loading="lazy" decoding="async" />
+      <img class="r-img-duotone" src={image} alt={alt} loading="lazy" decoding="async" />
     ) : (
-      <Image src={image} alt={alt} loading="lazy" widths={[400, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
+      <Image class="r-img-duotone" src={image} alt={alt} loading="lazy" widths={[400, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
     )}
   </figure>
   <div class="r-svc__body">
@@ -66,8 +66,11 @@ const isRemote = typeof image === "string";
   .r-svc__index {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: var(--fs-h3);
+    font-weight: 300;
+    font-size: clamp(2.5rem, 1.8rem + 3vw, 5rem);
+    line-height: 1;
     color: var(--color-terracotta);
+    margin: 0 0 var(--space-2);
   }
   .r-svc__title {
     margin: 0;
