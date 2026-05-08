@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+<BaseLayout
+  title="Contact — Studio Racine"
+  description="Une première rencontre, sans engagement. Studio Racine, paysagisme contemporain à Lyon."
+>
+  <Hero
+    image="https://images.unsplash.com/photo-1444858345648-25c93a48bb96?w=1920"
+    alt="Texture végétale en gros plan"
+    kicker="Premier échange"
+    title="Parlons de votre lieu."
+    height="sm"
+  />
+
+  <section class="r-contact container">
+    <div class="r-contact__col r-contact__intro">
+      <p class="r-contact__lead">
+        Une première rencontre est toujours sans engagement. Décrivez en quelques mots
+        le projet, le lieu, l'envie. Nous revenons vers vous sous 48 heures.
+      </p>
+      <ul class="r-contact__details">
+        <li>
+          <span class="r-contact__label">Adresse</span>
+          12, montée Saint-Sébastien — 69001 Lyon
+        </li>
+        <li>
+          <span class="r-contact__label">Téléphone</span>
+          <a href="tel:+33472000000">04 72 00 00 00</a>
+        </li>
+        <li>
+          <span class="r-contact__label">Email</span>
+          <a href="mailto:contact@studio-racine.fr">contact@studio-racine.fr</a>
+        </li>
+        <li>
+          <span class="r-contact__label">Instagram</span>
+          <a href="https://instagram.com/studio.racine" rel="noopener">@studio.racine</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="r-contact__col r-contact__form">
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-12) var(--content-pad);
+  }
+  .r-contact {
+    display: grid;
+    gap: var(--space-8);
+  }
+  @media (min-width: 900px) {
+    .r-contact { grid-template-columns: 5fr 7fr; }
+  }
+  .r-contact__lead {
+    font-size: var(--fs-body-lg);
+    max-width: 40ch;
+    margin-bottom: var(--space-6);
+  }
+  .r-contact__details {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .r-contact__label {
+    display: block;
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--color-charcoal) 60%, transparent);
+    margin-bottom: 4px;
+  }
+</style>

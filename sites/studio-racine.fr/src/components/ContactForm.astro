@@ -1,0 +1,131 @@
+---
+const projectTypes = [
+  { value: "", label: "Type de projet" },
+  { value: "conception", label: "Conception" },
+  { value: "amenagement", label: "Aménagement" },
+  { value: "suivi", label: "Suivi & saisons" },
+  { value: "etudes", label: "Études & conseil" },
+  { value: "autre", label: "Autre" },
+];
+---
+<form class="r-form" novalidate>
+  <div class="r-form__row">
+    <label class="r-form__field">
+      <span>Nom</span>
+      <input type="text" name="name" required autocomplete="name" />
+    </label>
+    <label class="r-form__field">
+      <span>Email</span>
+      <input type="email" name="email" required autocomplete="email" />
+    </label>
+  </div>
+  <label class="r-form__field">
+    <span>Type de projet</span>
+    <select name="type" required>
+      {projectTypes.map((opt) => (
+        <option value={opt.value} disabled={opt.value === ""} selected={opt.value === ""}>{opt.label}</option>
+      ))}
+    </select>
+  </label>
+  <label class="r-form__field">
+    <span>Message</span>
+    <textarea name="message" rows="6" required></textarea>
+  </label>
+  <button type="submit" class="r-form__submit">Envoyer</button>
+  <div class="r-form__toast" role="status" aria-live="polite" hidden>
+    Merci, nous vous répondons sous 48h.
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector(".r-form") as HTMLFormElement | null;
+  const toast = form?.querySelector(".r-form__toast") as HTMLDivElement | null;
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (form && toast) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const email = String(data.get("email") ?? "");
+      if (!emailRe.test(email)) {
+        const emailInput = form.querySelector('input[name="email"]') as HTMLInputElement;
+        emailInput?.focus();
+        return;
+      }
+      toast.hidden = false;
+      toast.classList.add("is-visible");
+      form.reset();
+      window.setTimeout(() => {
+        toast.classList.remove("is-visible");
+        window.setTimeout(() => { toast.hidden = true; }, 300);
+      }, 4000);
+    });
+  }
+</script>
+
+<style>
+  .r-form {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 36rem;
+  }
+  .r-form__row {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .r-form__row { grid-template-columns: 1fr 1fr; }
+  }
+  .r-form__field {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .r-form__field span {
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--color-charcoal) 65%, transparent);
+  }
+  .r-form input,
+  .r-form select,
+  .r-form textarea {
+    width: 100%;
+    border: 1px solid color-mix(in srgb, var(--color-forest) 25%, transparent);
+    background: transparent;
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.85rem;
+    font: inherit;
+    color: var(--color-charcoal);
+    transition: border-color var(--transition-fast);
+  }
+  .r-form input:focus-visible,
+  .r-form select:focus-visible,
+  .r-form textarea:focus-visible {
+    border-color: var(--color-forest);
+  }
+  .r-form__submit {
+    justify-self: start;
+    background: var(--color-forest);
+    color: var(--color-cream);
+    border: 0;
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+  }
+  .r-form__submit:hover {
+    background: var(--color-charcoal);
+  }
+  .r-form__toast {
+    background: var(--color-moss-pale);
+    border-left: 3px solid var(--color-forest);
+    padding: var(--space-2) var(--space-3);
+    font-style: italic;
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+  .r-form__toast.is-visible { opacity: 1; }
+</style>
