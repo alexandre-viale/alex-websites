@@ -1,0 +1,80 @@
+---
+interface Props {
+  name: string;
+  location: string;
+  year: number;
+  type: string;
+  cover: string;
+  excerpt: string;
+  size?: "default" | "wide";
+}
+const { name, location, year, type, cover, excerpt, size = "default" } = Astro.props;
+
+const typeLabels: Record<string, string> = {
+  "jardin-prive": "Jardin privé",
+  "cour-urbaine": "Cour urbaine",
+  "parc": "Parc résidentiel",
+  "terrasse": "Terrasse",
+  "patio": "Patio",
+  "toiture": "Toit-jardin",
+  "verger": "Verger nourricier",
+  "jardin-sec": "Jardin sec",
+};
+---
+<article class:list={["r-card", `is-${size}`]}>
+  <figure class="r-card__media">
+    <img src={cover} alt={`${name}, ${location}`} loading="lazy" decoding="async" />
+  </figure>
+  <header class="r-card__head">
+    <p class="r-card__meta">
+      <span>{typeLabels[type] ?? type}</span>
+      <span aria-hidden="true">·</span>
+      <span>{location}</span>
+      <span aria-hidden="true">·</span>
+      <span>{year}</span>
+    </p>
+    <h3 class="r-card__title">{name}</h3>
+    <p class="r-card__excerpt">{excerpt}</p>
+  </header>
+</article>
+
+<style>
+  .r-card {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .r-card__media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    margin: 0;
+  }
+  .r-card.is-wide .r-card__media {
+    aspect-ratio: 16 / 9;
+  }
+  .r-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition);
+  }
+  .r-card:hover .r-card__media img {
+    transform: scale(1.02);
+  }
+  .r-card__meta {
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--color-charcoal) 60%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  .r-card__title {
+    font-size: var(--fs-h3);
+  }
+  .r-card__excerpt {
+    color: color-mix(in srgb, var(--color-charcoal) 80%, transparent);
+    max-width: 56ch;
+  }
+</style>
