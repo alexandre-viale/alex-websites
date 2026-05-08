@@ -42,9 +42,10 @@ const isRemote = typeof image === "string";
     color: var(--color-cream);
     isolation: isolate;
   }
-  .r-hero.is-sm { aspect-ratio: 21 / 9; min-height: 280px; }
-  .r-hero.is-md { aspect-ratio: 16 / 9; min-height: 420px; }
-  .r-hero.is-lg { aspect-ratio: 16 / 10; min-height: 540px; }
+  /* All sizes now stretch to full viewport height; nav overlays the top */
+  .r-hero.is-sm { height: 70dvh; min-height: 480px; }
+  .r-hero.is-md { height: 88dvh; min-height: 600px; }
+  .r-hero.is-lg { height: 100dvh; min-height: 720px; }
 
   .r-hero__img {
     position: absolute;
@@ -57,18 +58,18 @@ const isRemote = typeof image === "string";
   .r-hero__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(15, 30, 22, 0.15) 0%, rgba(15, 30, 22, 0.55) 100%);
+    background: linear-gradient(180deg, rgba(15, 30, 22, 0.10) 0%, rgba(15, 30, 22, 0.65) 65%, rgba(15, 30, 22, 0.85) 100%);
     z-index: -1;
   }
   .r-hero__content {
     max-width: var(--container-max);
     margin: 0 auto;
-    padding: var(--space-12) var(--content-pad) var(--space-8);
+    padding: var(--space-16) var(--content-pad) var(--space-12);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     height: 100%;
-    gap: var(--space-2);
+    gap: var(--space-3);
   }
   .r-hero.is-align-center .r-hero__content {
     align-items: center;
@@ -78,13 +79,36 @@ const isRemote = typeof image === "string";
     font-family: var(--font-sans);
     font-size: var(--fs-caption);
     text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: color-mix(in srgb, var(--color-cream) 88%, transparent);
+    letter-spacing: 0.22em;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--color-cream) 92%, transparent);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
   }
+  .r-hero__kicker::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--color-terracotta);
+    flex-shrink: 0;
+  }
+  .r-hero.is-align-center .r-hero__kicker { justify-content: center; }
   .r-hero__title {
-    max-width: 22ch;
+    font-size: var(--fs-hero);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
     color: var(--color-cream);
     text-wrap: balance;
+    margin: 0;
   }
-  .r-hero.is-align-center .r-hero__title { max-width: 28ch; }
+  .r-hero.is-align-center .r-hero__title { max-width: 24ch; }
+
+  @media (max-width: 640px) {
+    .r-hero.is-sm { height: 65dvh; min-height: 420px; }
+    .r-hero.is-md { height: 80dvh; min-height: 520px; }
+    .r-hero.is-lg { height: 95dvh; min-height: 620px; }
+    .r-hero__title { line-height: 1.05; }
+  }
 </style>
