@@ -1,0 +1,14 @@
+{
+  "name": "websites-ei",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Anvil Studio websites monorepo",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter eureka-clim dev",
+    "build": "pnpm -r build"
+  },
+  "packageManager": "pnpm@10.0.0"
+}
