@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import PrincipleCard from "../components/PrincipleCard.astro";
 import PullQuote from "../components/PullQuote.astro";
+import VerticalText from "../components/VerticalText.astro";
 import heroApproche from "../assets/images/hero-approche.jpg";
 import camillePortrait from "../assets/images/camille-portrait.jpg";
 
@@ -49,7 +50,7 @@ const steps = [
     height="md"
   />
 
-  <section class="r-about container">
+  <section class="r-about container" data-reveal>
     <div class="r-about__media">
       <Image
         src={camillePortrait}
@@ -76,10 +77,15 @@ const steps = [
     </div>
   </section>
 
-  <section class="r-principles container">
-    <h2 class="r-principles__title">Quatre principes.</h2>
+  <section class="r-principles container has-vertical">
+    <VerticalText text="Studio Racine — Lyon" side="left" />
+    <h2 class="r-principles__title" data-reveal>Quatre principes.</h2>
     <div class="r-principles__grid">
-      {principles.map((p) => <PrincipleCard {...p} />)}
+      {principles.map((p, i) => (
+        <div data-reveal data-reveal-delay={String((i % 4) + 1)}>
+          <PrincipleCard {...p} />
+        </div>
+      ))}
     </div>
   </section>
 
@@ -88,7 +94,7 @@ const steps = [
     attribution="Camille Marquet"
   />
 
-  <section class="r-method container">
+  <section class="r-method container" data-reveal>
     <h2 class="r-method__title">Notre méthode.</h2>
     <ol class="r-method__list">
       {steps.map((s) => (
@@ -113,6 +119,7 @@ const steps = [
     margin: 0 auto;
     padding: var(--space-12) var(--content-pad);
   }
+  .has-vertical { position: relative; }
   .r-about {
     display: grid;
     gap: var(--space-6);

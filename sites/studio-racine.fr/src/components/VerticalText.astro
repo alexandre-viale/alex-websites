@@ -1,0 +1,55 @@
+---
+interface Props {
+  text: string;
+  side?: "left" | "right";
+  variant?: "default" | "light";
+}
+const { text, side = "left", variant = "default" } = Astro.props;
+---
+<aside class:list={["r-vertical", `is-${side}`, `is-${variant}`]} aria-hidden="true">
+  <span class="r-vertical__line"></span>
+  <span class="r-vertical__text">{text}</span>
+</aside>
+
+<style>
+  .r-vertical {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    pointer-events: none;
+    user-select: none;
+    z-index: 5;
+  }
+  .r-vertical.is-left {
+    left: var(--content-pad);
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: left center;
+  }
+  .r-vertical.is-right {
+    right: var(--content-pad);
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: right center;
+  }
+  .r-vertical__line {
+    width: 48px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+  }
+  .r-vertical__text {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .r-vertical.is-default { color: var(--color-charcoal); }
+  .r-vertical.is-light { color: var(--color-cream); }
+
+  @media (max-width: 1100px) {
+    .r-vertical { display: none; }
+  }
+</style>
