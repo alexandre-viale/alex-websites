@@ -1,0 +1,66 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="r-footer">
+  <div class="r-footer__inner">
+    <p class="r-footer__manifesto">
+      Studio Racine conçoit des jardins qui s'inscrivent dans le vivant.
+      Une attention au lieu, aux plantes natives et aux saisons longues.
+    </p>
+    <nav class="r-footer__nav" aria-label="Pied de page">
+      <a href="/approche">Approche</a>
+      <a href="/realisations">Réalisations</a>
+      <a href="/services">Services</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="r-footer__contact">
+      <a href="mailto:contact@studio-racine.fr">contact@studio-racine.fr</a>
+      <a href="https://instagram.com/studio.racine" rel="noopener">@studio.racine</a>
+    </div>
+    <p class="r-footer__legal">
+      © {year} Studio Racine — SIRET 000&nbsp;000&nbsp;000&nbsp;00000 — Lyon, France.
+      <a href="/contact">Mentions légales</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .r-footer {
+    margin-top: var(--space-16);
+    padding: var(--space-8) var(--content-pad) var(--space-6);
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+  .r-footer__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: grid;
+    gap: var(--space-4);
+  }
+  .r-footer__manifesto {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--fs-body-lg);
+    max-width: 56ch;
+    color: color-mix(in srgb, var(--color-cream) 88%, transparent);
+  }
+  .r-footer__nav,
+  .r-footer__contact {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    font-size: var(--fs-caption);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .r-footer__nav a:hover,
+  .r-footer__contact a:hover {
+    color: var(--color-terracotta);
+  }
+  .r-footer__legal {
+    font-size: 0.8125rem;
+    color: color-mix(in srgb, var(--color-cream) 60%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--color-cream) 12%, transparent);
+    padding-top: var(--space-3);
+  }
+</style>

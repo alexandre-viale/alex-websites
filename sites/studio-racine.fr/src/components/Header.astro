@@ -1,0 +1,71 @@
+---
+const links = [
+  { href: "/", label: "Accueil" },
+  { href: "/approche", label: "Approche" },
+  { href: "/realisations", label: "Réalisations" },
+  { href: "/services", label: "Services" },
+  { href: "/contact", label: "Contact" },
+];
+const path = Astro.url.pathname;
+---
+<header class="r-header">
+  <div class="r-header__inner">
+    <a class="r-header__logo" href="/">Studio Racine</a>
+    <nav class="r-header__nav" aria-label="Principale">
+      {links.map(({ href, label }) => (
+        <a
+          href={href}
+          class:list={["r-header__link", { "is-active": path === href || (href !== "/" && path.startsWith(href)) }]}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .r-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--color-cream) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-forest) 8%, transparent);
+  }
+  .r-header__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-2) var(--content-pad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+  .r-header__logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--color-forest);
+  }
+  .r-header__nav {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .r-header__link {
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-charcoal);
+  }
+  .r-header__link.is-active {
+    color: var(--color-forest);
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    .r-header__inner { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+    .r-header__nav { gap: var(--space-2); }
+  }
+</style>
