@@ -1,9 +1,199 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import RealisationCard from "../components/RealisationCard.astro";
+
+const featured = (await getCollection("realisations"))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.order - b.order)
+  .slice(0, 4);
 ---
-<BaseLayout title="Studio Racine — Paysagisme contemporain à Lyon">
-  <div style="padding: var(--space-8) var(--content-pad); max-width: 720px; margin: 0 auto;">
-    <h1>Studio Racine</h1>
-    <p style="margin-top: var(--space-2);">Site en construction.</p>
-  </div>
+<BaseLayout
+  title="Studio Racine — Paysagisme contemporain à Lyon"
+  description="Studio Racine conçoit des jardins qui s'inscrivent dans le vivant. Conception, aménagement et suivi en région lyonnaise."
+>
+  <Hero
+    image="https://images.unsplash.com/photo-1572979416824-1ee06fcd23bf?w=1920"
+    alt="Jardin contemporain avec lignes claires et masses végétales"
+    kicker="Studio Racine — Lyon"
+    title="Concevoir des jardins qui s'inscrivent dans le vivant."
+    height="lg"
+  />
+
+  <section class="r-manifesto">
+    <p>
+      Nous concevons des jardins comme on lit un texte ancien : avec patience, en
+      tenant compte de ce qui était là avant. Plantes natives, gestion de l'eau,
+      biodiversité — sans renoncer au plaisir d'un dessin clair.
+    </p>
+  </section>
+
+  <section class="r-expertises container">
+    <header class="r-expertises__head">
+      <p class="r-expertises__kicker">Expertises</p>
+      <h2>Trois manières d'accompagner un projet.</h2>
+    </header>
+    <div class="r-expertises__grid">
+      <article class="r-expertises__card">
+        <h3>Conception</h3>
+        <p>Du diagnostic à l'esquisse, jusqu'au plan d'exécution.</p>
+        <a href="/services">En savoir plus →</a>
+      </article>
+      <article class="r-expertises__card">
+        <h3>Aménagement</h3>
+        <p>Suivi de chantier ou maîtrise d'œuvre complète, choix des entreprises et des végétaux.</p>
+        <a href="/services">En savoir plus →</a>
+      </article>
+      <article class="r-expertises__card">
+        <h3>Suivi & saisons</h3>
+        <p>Quatre passages annuels pour ajuster la dynamique du jardin sur 3 à 5 ans.</p>
+        <a href="/services">En savoir plus →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="r-featured container">
+    <header class="r-featured__head">
+      <p class="r-featured__kicker">Sélection</p>
+      <h2>Réalisations récentes.</h2>
+      <a class="r-featured__all" href="/realisations">Voir toutes les réalisations →</a>
+    </header>
+    <div class="r-featured__grid">
+      {featured.map((item) => (
+        <RealisationCard
+          name={item.name}
+          location={item.location}
+          year={item.year}
+          type={item.type}
+          cover={item.cover}
+          excerpt={item.excerpt}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="r-about-preview container">
+    <div class="r-about-preview__media">
+      <img
+        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900"
+        alt="Camille Marquet, fondatrice de Studio Racine"
+        loading="lazy"
+      />
+    </div>
+    <div class="r-about-preview__body">
+      <p class="r-about-preview__kicker">À propos</p>
+      <h2>Studio Racine, c'est Camille Marquet.</h2>
+      <p>
+        Paysagiste-conceptrice diplômée de l'ENSP Versailles, huit ans en grand bureau
+        parisien, et depuis 2022 un studio à Lyon avec un nombre choisi de projets par an.
+      </p>
+      <a class="r-about-preview__link" href="/approche">Lire l'approche →</a>
+    </div>
+  </section>
+
+  <section class="r-cta">
+    <p>Un projet de jardin, une cour, un toit ?</p>
+    <a class="r-cta__link" href="/contact">Prenons rendez-vous</a>
+  </section>
 </BaseLayout>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-12) var(--content-pad);
+  }
+  .r-manifesto {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: var(--space-12) var(--content-pad) var(--space-8);
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 1rem + 1.5vw, 2rem);
+    font-style: italic;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .r-expertises__kicker,
+  .r-featured__kicker,
+  .r-about-preview__kicker {
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-terracotta);
+    margin-bottom: var(--space-2);
+  }
+  .r-expertises__head { margin-bottom: var(--space-6); max-width: 26ch; }
+  .r-expertises__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-6);
+  }
+  .r-expertises__card {
+    border-top: 1px solid color-mix(in srgb, var(--color-forest) 25%, transparent);
+    padding-top: var(--space-3);
+    display: grid;
+    gap: var(--space-2);
+  }
+  .r-expertises__card h3 { font-size: var(--fs-h3); }
+  .r-expertises__card a { color: var(--color-terracotta); }
+
+  .r-featured__head {
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+  .r-featured__all { color: var(--color-terracotta); justify-self: start; }
+  .r-featured__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .r-about-preview {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .r-about-preview { grid-template-columns: 5fr 7fr; }
+  }
+  .r-about-preview__media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+  .r-about-preview__link {
+    color: var(--color-terracotta);
+    border-bottom: 1px solid var(--color-terracotta);
+    align-self: start;
+    margin-top: var(--space-2);
+  }
+
+  .r-cta {
+    text-align: center;
+    padding: var(--space-12) var(--content-pad);
+    background: var(--color-moss-pale);
+  }
+  .r-cta p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--fs-h2);
+    margin-bottom: var(--space-3);
+  }
+  .r-cta__link {
+    display: inline-block;
+    padding: 0.85rem 1.75rem;
+    background: var(--color-forest);
+    color: var(--color-cream);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .r-cta__link:hover {
+    background: var(--color-charcoal);
+    color: var(--color-cream);
+  }
+</style>
