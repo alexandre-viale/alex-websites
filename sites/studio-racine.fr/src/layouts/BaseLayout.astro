@@ -29,12 +29,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
   </head>
   <body>
     <style is:global>
-      [data-reveal] {
+      /* Progressive enhancement: content is visible by default. */
+      /* Only when JS confirms it can drive the animation, [data-reveal-armed] attr is added → opacity: 0 + transition. */
+      [data-reveal-armed] {
         opacity: 0;
         transform: translateY(24px);
         transition: opacity 700ms cubic-bezier(0.2, 0, 0, 1), transform 700ms cubic-bezier(0.2, 0, 0, 1);
       }
-      [data-reveal].is-revealed {
+      [data-reveal-armed].is-revealed {
         opacity: 1;
         transform: none;
       }
@@ -42,13 +44,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
       [data-reveal-delay="2"].is-revealed { transition-delay: 160ms; }
       [data-reveal-delay="3"].is-revealed { transition-delay: 240ms; }
       [data-reveal-delay="4"].is-revealed { transition-delay: 320ms; }
-      @media (prefers-reduced-motion: reduce) {
-        [data-reveal] {
-          opacity: 1;
-          transform: none;
-          transition: none;
-        }
-      }
     </style>
     <Header />
     <main id="main">
@@ -57,24 +52,34 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <Footer />
     <script is:inline>
       (() => {
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const targets = document.querySelectorAll("[data-reveal]");
-        if (reduce || !("IntersectionObserver" in window)) {
-          targets.forEach((el) => el.classList.add("is-revealed"));
-          return;
-        }
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-revealed");
-                io.unobserve(entry.target);
+        try {
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const targets = document.querySelectorAll("[data-reveal]");
+          // If reduced-motion or no IntersectionObserver: leave content as-is, don't animate.
+          if (reduce || !("IntersectionObserver" in window)) return;
+          // Arm targets: hide them, then reveal as they intersect.
+          targets.forEach((el) => el.setAttribute("data-reveal-armed", ""));
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-revealed");
+                  io.unobserve(entry.target);
+                }
               }
-            }
-          },
-          { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
-        );
-        targets.forEach((el) => io.observe(el));
+            },
+            { threshold: 0.05, rootMargin: "0px 0px 0px 0px" }
+          );
+          targets.forEach((el) => io.observe(el));
+          // Safety net: reveal everything after 2s in case IO never fires.
+          window.setTimeout(() => {
+            document.querySelectorAll("[data-reveal-armed]:not(.is-revealed)").forEach((el) => {
+              el.classList.add("is-revealed");
+            });
+          }, 2000);
+        } catch (e) {
+          /* never hide content if JS fails */
+        }
       })();
     </script>
   </body>
