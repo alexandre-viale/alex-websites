@@ -1,0 +1,108 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import RealisationCard from "../components/RealisationCard.astro";
+
+const items = (await getCollection("realisations"))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.order - b.order);
+---
+<BaseLayout
+  title="Réalisations — Studio Racine"
+  description="Sélection de jardins, cours et parcs conçus par Studio Racine en région lyonnaise."
+>
+  <Hero
+    image="https://images.unsplash.com/photo-1572979416824-1ee06fcd23bf?w=1920"
+    alt="Vue panoramique d'un jardin conçu par Studio Racine"
+    kicker="Sélection 2022 — 2024"
+    title="Huit lieux, huit conversations avec le végétal."
+    height="lg"
+  />
+
+  <section class="r-realisations container">
+    <div class="r-realisations__intro">
+      <p>
+        Chaque projet commence par une lecture du lieu. Ces réalisations partagent une
+        même attention aux contraintes vivantes — sol, exposition, biodiversité, usages —
+        et la conviction qu'un jardin n'est jamais figé.
+      </p>
+    </div>
+
+    <div class="r-realisations__grid">
+      {items.map((item, i) => (
+        <div class:list={["r-realisations__cell", { "is-wide": i % 5 === 0 }]}>
+          <RealisationCard
+            name={item.name}
+            location={item.location}
+            year={item.year}
+            type={item.type}
+            cover={item.cover}
+            excerpt={item.excerpt}
+            size={i % 5 === 0 ? "wide" : "default"}
+          />
+        </div>
+      ))}
+    </div>
+
+    <aside class="r-realisations__quote">
+      <p>« Le travail de Camille a une rigueur tranquille : rien n'est forcé, tout tient. »</p>
+      <footer>— Marc B., propriétaire du Jardin de la Bastide</footer>
+    </aside>
+
+    <p class="r-realisations__cta">
+      Un projet en tête ? <a href="/contact">Parlons-en</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-12) var(--content-pad);
+  }
+  .r-realisations__intro {
+    max-width: var(--container-narrow);
+    margin: 0 auto var(--space-8);
+    font-size: var(--fs-body-lg);
+  }
+  .r-realisations__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+  .r-realisations__cell.is-wide {
+    grid-column: 1 / -1;
+  }
+  .r-realisations__quote {
+    margin: var(--space-12) 0;
+    padding: var(--space-6);
+    background: var(--color-moss-pale);
+    border-left: 3px solid var(--color-forest);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--fs-h3);
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+  }
+  .r-realisations__quote footer {
+    margin-top: var(--space-2);
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--color-charcoal) 60%, transparent);
+  }
+  .r-realisations__cta {
+    text-align: center;
+    margin-top: var(--space-12);
+    font-size: var(--fs-h3);
+    font-family: var(--font-serif);
+  }
+  .r-realisations__cta a {
+    color: var(--color-terracotta);
+    border-bottom: 1px solid var(--color-terracotta);
+  }
+</style>
