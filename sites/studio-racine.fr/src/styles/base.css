@@ -104,15 +104,43 @@ img, picture, video {
   transform: scaleX(1);
 }
 
-/* Duotone-ish image treatment — knocks saturation down + slight contrast bump
-   so all stock photos read as one curated set. Subtle, not heavy. */
+/* Real duotone treatment — strong saturation kill on the image
+   + a forest-tinted multiply overlay applied via the parent wrapper's ::after.
+   The combo gives every stock photo a unified moodboard feel. */
 .r-img-duotone {
-  filter: contrast(1.06) saturate(0.78) brightness(0.97);
+  filter: grayscale(0.55) contrast(1.08) brightness(0.92);
   transition: filter var(--transition);
 }
-.r-img-duotone:hover,
-:hover > .r-img-duotone {
-  filter: contrast(1.04) saturate(0.95) brightness(1);
+
+/* Forest tint overlay on known image wrappers */
+.r-card__media,
+.r-svc__media,
+.r-about-preview__media,
+.r-about__media {
+  position: relative;
+  isolation: isolate;
+}
+.r-card__media::after,
+.r-svc__media::after,
+.r-about-preview__media::after,
+.r-about__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-forest);
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+  pointer-events: none;
+  transition: opacity var(--transition);
+  z-index: 1;
+}
+
+/* Hover: reveal the original image (cards only) */
+.r-card:hover .r-img-duotone {
+  filter: grayscale(0) contrast(1.02) brightness(1);
+}
+.r-card:hover .r-card__media::after {
+  opacity: 0;
 }
 
 /* Decorative section anchor numbers — italic Cormorant, terracotta, low opacity */
