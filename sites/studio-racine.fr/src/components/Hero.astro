@@ -23,9 +23,9 @@ const isRemote = typeof image === "string";
 ---
 <section class:list={["r-hero", `is-${height}`, `is-align-${align}`]}>
   {isRemote ? (
-    <img class="r-hero__img" src={image} alt={alt} loading="eager" decoding="async" />
+    <img class="r-hero__img" src={image} alt={alt} loading="eager" decoding="async" fetchpriority="high" />
   ) : (
-    <Image class="r-hero__img" src={image} alt={alt} loading="eager" widths={[640, 960, 1280, 1920]} sizes="100vw" />
+    <Image class="r-hero__img" src={image} alt={alt} loading="eager" decoding="async" fetchpriority="high" widths={[640, 960, 1280, 1920]} sizes="100vw" />
   )}
   <div class="r-hero__overlay" aria-hidden="true"></div>
   <div class="r-hero__content">
