@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Page introuvable — Studio Racine"
+  description="Cette page n'existe pas ou plus."
+>
+  <section class="r-404">
+    <p class="r-404__kicker">404</p>
+    <h1>La page que vous cherchez n'existe pas.</h1>
+    <p class="r-404__lead">
+      Elle a peut-être été déplacée, renommée, ou n'a jamais existé. Revenez à l'accueil
+      ou explorez nos réalisations.
+    </p>
+    <div class="r-404__actions">
+      <a class="r-404__btn" href="/">Retour à l'accueil</a>
+      <a class="r-404__link" href="/realisations">Voir les réalisations →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .r-404 {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: var(--space-16) var(--content-pad);
+    text-align: center;
+  }
+  .r-404__kicker {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(4rem, 3rem + 4vw, 6rem);
+    color: var(--color-terracotta);
+    margin-bottom: var(--space-2);
+  }
+  .r-404 h1 {
+    margin-bottom: var(--space-4);
+    text-wrap: balance;
+  }
+  .r-404__lead {
+    font-size: var(--fs-body-lg);
+    margin-bottom: var(--space-6);
+    max-width: 50ch;
+    margin-inline: auto;
+  }
+  .r-404__actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .r-404__btn {
+    display: inline-block;
+    padding: 0.85rem 1.75rem;
+    background: var(--color-forest);
+    color: var(--color-cream);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .r-404__btn:hover {
+    background: var(--color-charcoal);
+    color: var(--color-cream);
+  }
+  .r-404__link {
+    color: var(--color-terracotta);
+    border-bottom: 1px solid var(--color-terracotta);
+  }
+</style>

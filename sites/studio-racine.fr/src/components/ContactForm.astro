@@ -41,16 +41,26 @@ const projectTypes = [
   const form = document.querySelector(".r-form") as HTMLFormElement | null;
   const toast = form?.querySelector(".r-form__toast") as HTMLDivElement | null;
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
   if (form && toast) {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const data = new FormData(form);
-      const email = String(data.get("email") ?? "");
-      if (!emailRe.test(email)) {
-        const emailInput = form.querySelector('input[name="email"]') as HTMLInputElement;
-        emailInput?.focus();
-        return;
-      }
+      const name = String(data.get("name") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const type = String(data.get("type") ?? "");
+      const message = String(data.get("message") ?? "").trim();
+
+      const focusField = (selector: string) => {
+        const el = form.querySelector(selector) as HTMLElement | null;
+        el?.focus();
+      };
+
+      if (!name) { focusField('input[name="name"]'); return; }
+      if (!emailRe.test(email)) { focusField('input[name="email"]'); return; }
+      if (!type) { focusField('select[name="type"]'); return; }
+      if (!message) { focusField('textarea[name="message"]'); return; }
+
       toast.hidden = false;
       toast.classList.add("is-visible");
       form.reset();
