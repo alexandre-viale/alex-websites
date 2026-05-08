@@ -42,9 +42,9 @@ const isRemote = typeof image === "string";
     color: var(--color-cream);
     isolation: isolate;
   }
-  /* All sizes now stretch to full viewport height; nav overlays the top */
-  .r-hero.is-sm { height: 70dvh; min-height: 480px; }
-  .r-hero.is-md { height: 88dvh; min-height: 600px; }
+  /* Uniform 100dvh on every hero — nav overlays the top */
+  .r-hero.is-sm,
+  .r-hero.is-md,
   .r-hero.is-lg { height: 100dvh; min-height: 720px; }
 
   .r-hero__img {
@@ -106,9 +106,9 @@ const isRemote = typeof image === "string";
   .r-hero.is-align-center .r-hero__title { max-width: 24ch; }
 
   @media (max-width: 640px) {
-    .r-hero.is-sm { height: 65dvh; min-height: 420px; }
-    .r-hero.is-md { height: 80dvh; min-height: 520px; }
-    .r-hero.is-lg { height: 95dvh; min-height: 620px; }
+    .r-hero.is-sm,
+    .r-hero.is-md,
+    .r-hero.is-lg { height: 100dvh; min-height: 560px; }
     .r-hero__title { line-height: 1.05; }
   }
 </style>
