@@ -1,0 +1,115 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import ServiceBlock from "../components/ServiceBlock.astro";
+
+const services = [
+  {
+    index: "01",
+    title: "Conception",
+    body: "Du diagnostic à l'esquisse, jusqu'au plan d'exécution. Jardins privés, cours urbaines, petits parcs. Une lecture lente du lieu avant tout dessin.",
+    bullets: [
+      "Diagnostic du sol, de la lumière et de l'existant",
+      "Plans d'aménagement et palette végétale",
+      "Coupes, vues, choix de matériaux",
+      "Dossier de consultation des entreprises",
+    ],
+    image: "https://images.unsplash.com/photo-1530092285049-1c42085fd395?w=1200",
+    alt: "Plans et croquis posés sur une table en bois",
+    side: "left" as const,
+  },
+  {
+    index: "02",
+    title: "Aménagement",
+    body: "Suivi de chantier ou maîtrise d'œuvre complète. Choix des entreprises partenaires, contrôle technique, ajustements vivants en cours de réalisation.",
+    bullets: [
+      "Pilotage des entreprises (terrassement, maçonnerie, plantation)",
+      "Présence régulière sur site",
+      "Choix et provenance des végétaux",
+      "Réception et garanties",
+    ],
+    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200",
+    alt: "Plantation en cours dans un jardin contemporain",
+    side: "right" as const,
+  },
+  {
+    index: "03",
+    title: "Suivi & saisons",
+    body: "Un jardin se construit dans le temps. Trois à quatre passages annuels pour ajuster, tailler, observer la dynamique des plantes et la biodiversité.",
+    bullets: [
+      "Quatre rendez-vous par an, une saison à la fois",
+      "Taille raisonnée et fauche tardive",
+      "Notes d'observation transmises au propriétaire",
+      "Ajustements progressifs sur 3 à 5 ans",
+    ],
+    image: "https://images.unsplash.com/photo-1599074619985-ad29a26fd4ec?w=1200",
+    alt: "Mains taillant un arbuste avec un sécateur",
+    side: "left" as const,
+  },
+  {
+    index: "04",
+    title: "Études & conseil",
+    body: "Audits de biodiversité, plans de gestion, aide à la décision pour des collectivités ou des copropriétés. Une intervention courte, un livrable concret.",
+    bullets: [
+      "Audit écologique et inventaire végétal",
+      "Plan de gestion différenciée",
+      "Préconisations pour appel d'offre",
+      "Formation interne (équipes d'entretien)",
+    ],
+    image: "https://images.unsplash.com/photo-1444858345648-25c93a48bb96?w=1200",
+    alt: "Carnet de notes sur le terrain",
+    side: "right" as const,
+  },
+];
+---
+<BaseLayout
+  title="Services — Studio Racine"
+  description="Quatre expertises pour accompagner un projet de jardin : conception, aménagement, suivi, études."
+>
+  <Hero
+    image="https://images.unsplash.com/photo-1530092285049-1c42085fd395?w=1920"
+    alt="Plans d'aménagement paysager"
+    kicker="Méthode"
+    title="Quatre manières d'accompagner un projet."
+    height="md"
+  />
+
+  <div class="container">
+    <div class="r-services__intro">
+      <p>
+        Studio Racine intervient à différentes échelles selon les besoins. Du conseil
+        ponctuel à la maîtrise d'œuvre complète, chaque mission est calibrée à la
+        complexité du lieu et au temps que demandent les choses qui poussent.
+      </p>
+    </div>
+
+    {services.map((s) => <ServiceBlock {...s} />)}
+
+    <p class="r-services__cta">
+      Une mission en tête ? <a href="/contact">Décrivez-la-moi</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-8) var(--content-pad) var(--space-12);
+  }
+  .r-services__intro {
+    max-width: var(--container-narrow);
+    margin: 0 auto var(--space-8);
+    font-size: var(--fs-body-lg);
+  }
+  .r-services__cta {
+    text-align: center;
+    margin-top: var(--space-8);
+    font-size: var(--fs-h3);
+    font-family: var(--font-serif);
+  }
+  .r-services__cta a {
+    color: var(--color-terracotta);
+    border-bottom: 1px solid var(--color-terracotta);
+  }
+</style>

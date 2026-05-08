@@ -1,0 +1,78 @@
+---
+interface Props {
+  title: string;
+  body: string;
+  bullets: string[];
+  image: string;
+  alt: string;
+  side?: "left" | "right";
+  index: string;
+}
+const { title, body, bullets, image, alt, side = "left", index } = Astro.props;
+---
+<section class:list={["r-svc", `is-${side}`]}>
+  <figure class="r-svc__media">
+    <img src={image} alt={alt} loading="lazy" decoding="async" />
+  </figure>
+  <div class="r-svc__body">
+    <p class="r-svc__index">{index}</p>
+    <h2 class="r-svc__title">{title}</h2>
+    <p class="r-svc__lead">{body}</p>
+    <ul class="r-svc__list">
+      {bullets.map((b) => <li>{b}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .r-svc {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: center;
+    padding: var(--space-8) 0;
+  }
+  @media (min-width: 900px) {
+    .r-svc {
+      grid-template-columns: 7fr 5fr;
+    }
+    .r-svc.is-right { direction: rtl; }
+    .r-svc.is-right > * { direction: ltr; }
+  }
+  .r-svc__media {
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+  }
+  .r-svc__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .r-svc__body {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .r-svc__index {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--fs-h3);
+    color: var(--color-terracotta);
+  }
+  .r-svc__title {
+    margin: 0;
+  }
+  .r-svc__lead {
+    font-size: var(--fs-body-lg);
+    max-width: 56ch;
+  }
+  .r-svc__list {
+    margin: var(--space-2) 0 0;
+    padding-left: 1.25rem;
+  }
+  .r-svc__list li {
+    margin-bottom: var(--space-1);
+    color: color-mix(in srgb, var(--color-charcoal) 85%, transparent);
+  }
+</style>
