@@ -57,6 +57,12 @@ const path = Astro.url.pathname;
     backdrop-filter: blur(10px);
     border-bottom: 1px solid color-mix(in srgb, var(--color-forest) 12%, transparent);
   }
+  .r-header[data-scrolled="true"] .r-header__link {
+    color: var(--color-charcoal);
+  }
+  .r-header[data-scrolled="true"] .r-header__link.is-active {
+    color: var(--color-forest);
+  }
   .r-header__inner {
     max-width: var(--container-max);
     margin: 0 auto;
