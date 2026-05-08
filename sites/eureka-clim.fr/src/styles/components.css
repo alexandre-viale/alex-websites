@@ -782,6 +782,8 @@
   font-size: var(--fs-caption);
   color: rgba(251, 250, 246, 0.6);
   text-align: center;
+  max-inline-size: none;
+  width: 100%;
 }
 .e-footer__manifesto {
   font-family: var(--font-serif);
