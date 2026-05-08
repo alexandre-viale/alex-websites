@@ -1,0 +1,39 @@
+---
+interface Props {
+  text: string;
+  attribution?: string;
+}
+const { text, attribution } = Astro.props;
+---
+<section class="r-pullquote">
+  <blockquote class="r-pullquote__inner">
+    <p>« {text} »</p>
+    {attribution && <footer>— {attribution}</footer>}
+  </blockquote>
+</section>
+
+<style>
+  .r-pullquote {
+    background: var(--color-forest);
+    color: var(--color-cream);
+    padding: var(--space-12) var(--content-pad);
+  }
+  .r-pullquote__inner {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .r-pullquote__inner footer {
+    margin-top: var(--space-3);
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--color-cream) 70%, transparent);
+  }
+</style>

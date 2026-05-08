@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import PrincipleCard from "../components/PrincipleCard.astro";
+import PullQuote from "../components/PullQuote.astro";
+
+const principles = [
+  {
+    icon: "sprout" as const,
+    title: "Biodiversité",
+    body: "Chaque projet est l'occasion d'augmenter la diversité d'un lieu — strates, micro-habitats, niches. La beauté d'un jardin se mesure aussi en insectes.",
+  },
+  {
+    icon: "leaf" as const,
+    title: "Plantes natives",
+    body: "Privilégier les espèces déjà adaptées au climat local : moins d'eau, moins d'intrants, plus de résilience. Les exotiques restent possibles, mais choisies.",
+  },
+  {
+    icon: "droplet" as const,
+    title: "Gestion de l'eau",
+    body: "Concevoir pour que l'eau reste sur place : noues, paillages organiques, choix de plantes peu gourmandes. Un jardin qui sait passer un été sec.",
+  },
+  {
+    icon: "pencil" as const,
+    title: "Design",
+    body: "L'écologie ne dispense pas du dessin. Lignes, masses, contrastes, vues : un jardin a besoin d'une intention claire pour ne pas glisser dans la friche.",
+  },
+];
+
+const steps = [
+  { num: "01", title: "Écouter", body: "Une première rencontre sans plan, sans devis. Comprendre les usages, les attentes, les contraintes vivantes du foyer." },
+  { num: "02", title: "Lire le lieu", body: "Diagnostic du sol, des expositions, de l'existant végétal. Photos à toutes saisons quand c'est possible." },
+  { num: "03", title: "Concevoir", body: "Esquisses, palettes, plans d'exécution. Ajustements en allers-retours jusqu'à un projet qui tient." },
+  { num: "04", title: "Mettre en œuvre", body: "Suivi de chantier, plantations, premières années d'accompagnement. Un jardin se construit dans le temps long." },
+];
+---
+<BaseLayout
+  title="Approche — Studio Racine"
+  description="Quatre principes pour concevoir des jardins vivants : biodiversité, plantes natives, gestion de l'eau, design."
+>
+  <Hero
+    image="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1920"
+    alt="Mains plantant une jeune pousse"
+    kicker="Méthode et convictions"
+    title="Lire le lieu, dessiner avec ce qui existe."
+    height="md"
+  />
+
+  <section class="r-about container">
+    <div class="r-about__media">
+      <img
+        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900"
+        alt="Portrait de Camille Marquet, fondatrice de Studio Racine"
+        loading="lazy"
+      />
+    </div>
+    <div class="r-about__body">
+      <p class="r-about__kicker">À propos</p>
+      <h2>Camille Marquet, fondatrice.</h2>
+      <p>
+        Diplômée de l'École nationale supérieure de paysage de Versailles en 2013,
+        Camille Marquet a passé huit années dans un grand bureau parisien, à signer
+        des projets de parcs et de domaines. En 2022, elle fonde Studio Racine à Lyon
+        pour revenir à une échelle plus juste : des projets choisis, des clients suivis,
+        une attention quotidienne aux saisons.
+      </p>
+      <p>
+        Son travail se reconnaît à une rigueur tranquille : peu d'effets, beaucoup d'air,
+        des jardins qui acceptent de changer.
+      </p>
+    </div>
+  </section>
+
+  <section class="r-principles container">
+    <h2 class="r-principles__title">Quatre principes.</h2>
+    <div class="r-principles__grid">
+      {principles.map((p) => <PrincipleCard {...p} />)}
+    </div>
+  </section>
+
+  <PullQuote
+    text="Le jardin est un lieu d'invention, pas un décor : il évolue avec ceux qui l'habitent."
+    attribution="Camille Marquet"
+  />
+
+  <section class="r-method container">
+    <h2 class="r-method__title">Notre méthode.</h2>
+    <ol class="r-method__list">
+      {steps.map((s) => (
+        <li class="r-method__step">
+          <span class="r-method__num">{s.num}</span>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="r-method__cta">
+      Envie de commencer ? <a href="/contact">Prenons rendez-vous</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-12) var(--content-pad);
+  }
+  .r-about {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .r-about { grid-template-columns: 5fr 7fr; }
+  }
+  .r-about__media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+  .r-about__kicker {
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-terracotta);
+    margin-bottom: var(--space-2);
+  }
+  .r-about__body { display: grid; gap: var(--space-3); }
+  .r-principles__title {
+    margin-bottom: var(--space-6);
+    max-width: 18ch;
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+  .r-principles__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    column-gap: var(--space-6);
+  }
+  .r-method__title {
+    margin-bottom: var(--space-6);
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+  .r-method__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+    counter-reset: step;
+  }
+  .r-method__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-forest) 12%, transparent);
+  }
+  .r-method__num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--fs-h2);
+    color: var(--color-terracotta);
+  }
+  .r-method__cta {
+    margin-top: var(--space-8);
+    text-align: center;
+    font-size: var(--fs-h3);
+    font-family: var(--font-serif);
+  }
+  .r-method__cta a {
+    color: var(--color-terracotta);
+    border-bottom: 1px solid var(--color-terracotta);
+  }
+</style>

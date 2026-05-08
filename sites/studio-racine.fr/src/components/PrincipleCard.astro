@@ -1,0 +1,35 @@
+---
+import { Sprout, Leaf, Droplet, PencilLine } from "lucide-astro";
+
+interface Props {
+  icon: "sprout" | "leaf" | "droplet" | "pencil";
+  title: string;
+  body: string;
+}
+const { icon, title, body } = Astro.props;
+const Icon = { sprout: Sprout, leaf: Leaf, droplet: Droplet, pencil: PencilLine }[icon];
+---
+<article class="r-pcard">
+  <Icon class="r-pcard__icon" size={28} strokeWidth={1.4} />
+  <h3 class="r-pcard__title">{title}</h3>
+  <p class="r-pcard__body">{body}</p>
+</article>
+
+<style>
+  .r-pcard {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4) 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-forest) 20%, transparent);
+  }
+  .r-pcard__icon {
+    color: var(--color-forest);
+  }
+  .r-pcard__title {
+    font-size: var(--fs-h3);
+  }
+  .r-pcard__body {
+    color: color-mix(in srgb, var(--color-charcoal) 80%, transparent);
+    max-width: 56ch;
+  }
+</style>
