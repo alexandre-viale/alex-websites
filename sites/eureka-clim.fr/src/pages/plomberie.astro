@@ -1,0 +1,196 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import bathroomPhoto from '../assets/photos/salle-de-bain-renovee.jpeg';
+
+const services = [
+  {
+    title: 'Plomberie générale',
+    text: 'Installation, rénovation et entretien des réseaux d’eau, sanitaires et évacuations. Du robinet qui goutte au remplacement complet de canalisations.',
+  },
+  {
+    title: 'Rénovation complète',
+    text: 'Salle de bain, appartement entier : plomberie, chauffage et climatisation pensés ensemble. Un seul interlocuteur pour la conception et la pose.',
+  },
+  {
+    title: 'Remplacement d’équipements',
+    text: 'Cumulus, chaudières, ballons d’eau chaude. Diagnostic, choix de la solution adaptée, dépose de l’ancien matériel et installation propre du neuf.',
+  },
+  {
+    title: 'Dépannage urgent',
+    text: 'Fuite, panne de ballon, chasse d’eau qui coule, évacuation bouchée : intervention rapide pour limiter les dégâts et rétablir la situation.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Intervenez-vous en urgence ?',
+    a: 'Oui. En cas de fuite ou de panne de ballon d’eau chaude, j’interviens dans la journée quand c’est possible, sur Aubagne, Marseille et le Var. Le délai dépend du planning, mais je traite les urgences en priorité.',
+  },
+  {
+    q: 'Quel est le coût d’un remplacement de chauffe-eau ?',
+    a: 'Un cumulus électrique standard est remplacé entre 600 et 1 200 € pose comprise selon la capacité et la configuration. Un chauffe-eau thermodynamique grimpe entre 2 500 et 4 000 € mais devient éligible aux aides MaPrimeRénov\u202F\' et CEE.',
+  },
+  {
+    q: 'Pouvez-vous gérer une rénovation complète de salle de bain ?',
+    a: 'Oui. Plomberie, sanitaires, raccordements eau chaude, sèche-serviette ou plancher chauffant : je conçois et j’installe l’ensemble. Si vous avez un carreleur, un peintre ou un menuisier en parallèle, je coordonne mon planning avec eux.',
+  },
+  {
+    q: 'Faites-vous l’entretien des chaudières ?',
+    a: 'Oui, sur les chaudières gaz et fioul. L’entretien annuel est obligatoire en France. Je peux l’inclure dans un contrat de suivi annuel.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Plomberie, rénovation et dépannage',
+  name: 'Plomberie et rénovation à Aubagne',
+  description: 'Plomberie générale, rénovation complète de salle de bain et d’appartement, remplacement de cumulus et de chaudières, dépannage urgent.',
+  provider: { '@id': `${Astro.site}#business` },
+  areaServed: [
+    { '@type': 'City', name: 'Aubagne' },
+    { '@type': 'City', name: 'Marseille' },
+    { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône' },
+    { '@type': 'AdministrativeArea', name: 'Var' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Plomberie et rénovation à Aubagne | Eurêka, dépannage urgent"
+  description="Plomberie générale, rénovation complète de salle de bain, remplacement de cumulus et chaudières, dépannage urgent à Aubagne, Marseille et le Var."
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
+  <Nav />
+  <Breadcrumbs items={[
+    { label: 'Accueil', href: '/' },
+    { label: 'Plomberie & rénovation' },
+  ]} />
+  <main>
+    <section class="e-pole-hero">
+      <div class="e-container">
+        <div class="e-pole-hero__grid">
+          <div class="e-pole-hero__inner">
+            <span class="e-hero__eyebrow">Plomberie &amp; rénovation · Maîtrise du climat</span>
+            <h1 class="e-pole-hero__title">
+              Plomberie et rénovation à Aubagne,<br /><em>l’eau bien gérée.</em>
+            </h1>
+            <p class="e-pole-hero__lead">
+              De la rénovation complète de salle de bain au dépannage de fuite,
+              en passant par le remplacement de cumulus et de chaudière. Un seul artisan
+              pour tout l’écosystème eau et chauffage.
+            </p>
+            <div class="e-hero__actions">
+              <a href="/contact" class="e-btn e-btn--primary e-btn--lg">
+                Demander une étude
+                <span class="e-btn__chevron" aria-hidden="true">→</span>
+              </a>
+              <a href="tel:+33662989858" class="e-btn e-btn--secondary e-btn--lg">
+                Urgence : 06 62 98 98 58
+              </a>
+            </div>
+          </div>
+          <figure class="e-pole-hero__visual">
+            <Image
+              src={bathroomPhoto}
+              alt="Salle de bain rénovée à Aubagne, carrelage clair et robinetterie noire"
+              widths={[480, 720, 1024]}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              loading="eager"
+              fetchpriority="high"
+              format="webp"
+              quality={82}
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-section--alt">
+      <div class="e-container">
+        <header class="e-section-header">
+          <span class="e-section-header__eyebrow">Mes prestations</span>
+          <h2 class="e-section-header__title">Quatre angles, un même soin du détail.</h2>
+          <p class="e-section-header__subtitle">
+            La plomberie et la rénovation, c’est l’ossature invisible de votre habitat.
+            Mal posée, elle se rappelle à vous au mauvais moment. Bien faite, elle se fait oublier.
+          </p>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-pillars-mosaic">
+          {services.map((s) => (
+            <article class="e-pillar e-pillar--compact">
+              <h3 class="e-pillar__title">{s.title}</h3>
+              <p class="e-pillar__text">{s.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="e-section">
+      <div class="e-container">
+        <header class="e-section-header e-section-header--centered">
+          <span class="e-section-header__eyebrow">Questions fréquentes</span>
+          <h2 class="e-section-header__title">Plomberie &amp; rénovation, l’essentiel à savoir.</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-faq">
+          {faq.map(({ q, a }) => (
+            <details class="e-faq__item">
+              <summary class="e-faq__question">{q}</summary>
+              <p class="e-faq__answer">{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-section--alt">
+      <div class="e-container">
+        <header class="e-section-header e-section-header--centered">
+          <span class="e-section-header__eyebrow">Voir aussi</span>
+          <h2 class="e-section-header__title">Mes autres pôles</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+        <div class="e-pillars-mosaic">
+          <a href="/pompe-a-chaleur" class="e-pillar e-pillar--compact" style="text-decoration: none;">
+            <h3 class="e-pillar__title">Pompe à chaleur</h3>
+            <p class="e-pillar__text">Saunier Duval &amp; Vaillant, ambassadeur, sept ans d’expérience.</p>
+            <span class="e-link">Découvrir ce pôle</span>
+          </a>
+          <a href="/climatisation" class="e-pillar e-pillar--compact" style="text-decoration: none;">
+            <h3 class="e-pillar__title">Climatisation</h3>
+            <p class="e-pillar__text">Multi-marques, intégration soignée, conseil neutre.</p>
+            <span class="e-link">Découvrir ce pôle</span>
+          </a>
+          <a href="/photovoltaique" class="e-pillar e-pillar--compact" style="text-decoration: none;">
+            <h3 class="e-pillar__title">Photovoltaïque</h3>
+            <p class="e-pillar__text">Partenariat FSI, certifié QualiPV 36.</p>
+            <span class="e-link">Découvrir ce pôle</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+  <Footer />
+</BaseLayout>

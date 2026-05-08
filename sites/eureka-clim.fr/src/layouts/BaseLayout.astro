@@ -1,0 +1,147 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title = 'Eurêka, pompe à chaleur et climatisation à Aubagne',
+  description = "Artisan certifié à Aubagne. Pompe à chaleur, climatisation, photovoltaïque sur Marseille, Aubagne et le Var. Une expertise, un devis, une installation.",
+  ogImage = '/og-default.jpg',
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HVACBusiness',
+  '@id': `${Astro.site}#business`,
+  name: 'Eurêka',
+  legalName: 'S.A.S.U. Eurêka',
+  alternateName: 'Eurêka, la maîtrise du climat',
+  description,
+  url: Astro.site?.toString(),
+  email: 'eureka.climat@gmail.com',
+  telephone: '+33662989858',
+  vatID: 'FR56930306386',
+  foundingDate: '2024-06-07',
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '18:00',
+    },
+  ],
+  founder: { '@type': 'Person', name: 'Anthony Barbieri' },
+  identifier: [
+    { '@type': 'PropertyValue', propertyID: 'SIREN', value: '930306386' },
+    { '@type': 'PropertyValue', propertyID: 'SIRET', value: '93030638600010' },
+    { '@type': 'PropertyValue', propertyID: 'RCS', value: '930306386 R.C.S. Marseille' },
+    { '@type': 'PropertyValue', propertyID: 'NAF', value: '43.22B' },
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '516 Chemin de Saint-Jean',
+    addressLocality: 'Allauch',
+    postalCode: '13190',
+    addressRegion: 'Bouches-du-Rhône',
+    addressCountry: 'FR',
+  },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône (13)' },
+    { '@type': 'AdministrativeArea', name: 'Var (83)' },
+    { '@type': 'City', name: 'Marseille' },
+    { '@type': 'City', name: 'Allauch' },
+    { '@type': 'City', name: 'Aubagne' },
+    { '@type': 'City', name: 'La Ciotat' },
+    { '@type': 'City', name: 'Cassis' },
+    { '@type': 'City', name: 'Plan-de-Cuques' },
+    { '@type': 'City', name: 'Gémenos' },
+    { '@type': 'City', name: 'Hyères' },
+    { '@type': 'City', name: 'Toulon' },
+    { '@type': 'City', name: 'La Seyne-sur-Mer' },
+    { '@type': 'City', name: 'Bandol' },
+    { '@type': 'City', name: 'Sanary-sur-Mer' },
+  ],
+  serviceType: ['Pompe à chaleur', 'Climatisation', 'Photovoltaïque', 'Plomberie', 'Rénovation énergétique'],
+  priceRange: '€€€',
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'QualiPV 36 (CAPEB)' },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'CAP Chauffagiste' },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'BP Froid' },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="format-detection" content="telephone=yes" />
+    <meta name="author" content="Eurêka, Anthony Barbieri" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eurêka, la maîtrise du climat" />
+    <meta property="og:site_name" content="Eurêka" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site).toString()} />
+
+    <meta name="theme-color" content="#191D46" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
+    {jsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+      (() => {
+        if (!('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const targets = document.querySelectorAll(
+          '.e-section .e-section-header, .e-pillars-mosaic .e-pillar, .e-chantiers-row .e-chantier, .e-chantiers-mosaic .e-chantier, .e-timeline__step, .e-ledger__col, .e-faq__item, .e-signature__content, .e-signature__visual, .e-atelier__portrait, .e-atelier__content, .e-stat, .e-contact__card'
+        );
+        const obs = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              obs.unobserve(entry.target);
+            }
+          }
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        targets.forEach((el) => obs.observe(el));
+      })();
+    </script>
+  </body>
+</html>

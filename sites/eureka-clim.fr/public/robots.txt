@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eureka-climat.fr/sitemap-index.xml

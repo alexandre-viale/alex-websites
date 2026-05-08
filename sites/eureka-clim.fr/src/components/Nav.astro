@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import logoNavyGold from '../assets/logos/eureka-logo-navy-gold.png';
+---
+
+<header class="e-nav">
+  <div class="e-container e-nav__inner">
+    <a href="/" class="e-nav__logo" aria-label="Eurêka, accueil">
+      <Image src={logoNavyGold} alt="" widths={[200, 300, 400]} sizes="220px" loading="eager" format="webp" quality={90} />
+    </a>
+    <nav class="e-nav__menu" aria-label="Navigation principale">
+      <ul class="e-nav__list">
+        <li><a href="/pompe-a-chaleur" class="e-nav__link">Pompe à chaleur</a></li>
+        <li><a href="/climatisation" class="e-nav__link">Climatisation</a></li>
+        <li><a href="/photovoltaique" class="e-nav__link">Photovoltaïque</a></li>
+        <li><a href="/atelier" class="e-nav__link">L’atelier</a></li>
+      </ul>
+    </nav>
+    <div class="e-nav__actions">
+      <a href="tel:+33662989858" class="e-nav__phone" aria-label="Appeler Eurêka au 06 62 98 98 58">
+        <span class="e-nav__phone__label">06 62 98 98 58</span>
+      </a>
+      <a href="/contact" class="e-btn e-btn--primary e-nav__cta">
+        Demander une étude
+        <span class="e-btn__chevron" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</header>

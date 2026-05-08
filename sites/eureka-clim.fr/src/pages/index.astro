@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Pillars from '../components/Pillars.astro';
+import Signature from '../components/Signature.astro';
+import Chantiers from '../components/Chantiers.astro';
+import Method from '../components/Method.astro';
+import Qualifications from '../components/Qualifications.astro';
+import Atelier from '../components/Atelier.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Eurêka, pompe à chaleur et climatisation à Aubagne"
+  description="Artisan certifié à Aubagne. Pompe à chaleur, climatisation, photovoltaïque sur Marseille, Aubagne et le Var. Une expertise, un devis, une installation."
+>
+  <Nav />
+  <main>
+    <Hero />
+    <Pillars />
+    <Signature />
+    <Chantiers />
+    <Method />
+    <Qualifications />
+    <Atelier />
+    <CtaBand />
+  </main>
+  <Footer />
+</BaseLayout>

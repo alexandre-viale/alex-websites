@@ -1,0 +1,44 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'L’étude',
+    text: 'Premier rendez-vous sur place. Je mesure, j’écoute, j’étudie les options techniques.',
+  },
+  {
+    number: '02',
+    title: 'Le devis',
+    text: 'Une proposition claire et chiffrée, sans surprise. Vous prenez votre décision en toute sérénité.',
+  },
+  {
+    number: '03',
+    title: 'L’installation',
+    text: 'Mise en œuvre sous environ un mois. Finitions, intégration, propreté du chantier : la signature.',
+  },
+];
+---
+
+<section class="e-section e-section--alt">
+  <div class="e-container">
+    <header class="e-section-header e-section-header--centered">
+      <span class="e-section-header__eyebrow">Ma méthode</span>
+      <h2 class="e-section-header__title">Trois rendez-vous, c’est tout.</h2>
+      <p class="e-section-header__subtitle">
+        Une approche simple, qui vous évite les zones d’ombre.
+      </p>
+      <hr class="e-section-header__rule" />
+    </header>
+
+    <div class="e-timeline">
+      <div class="e-timeline__rail" aria-hidden="true"></div>
+      {steps.map((step) => (
+        <div class="e-timeline__step">
+          <span class="e-timeline__marker" aria-hidden="true"></span>
+          <p class="e-timeline__number">{step.number}</p>
+          <h3 class="e-timeline__title">{step.title}</h3>
+          <p class="e-timeline__text">{step.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+interface Props {
+  caption?: string;
+  ratio?: '4/5' | '3/4' | '1/1' | '16/9';
+  className?: string;
+}
+
+const { caption = 'Photo à venir', ratio = '4/5', className = '' } = Astro.props;
+---
+
+<div class={`e-placeholder e-placeholder--${ratio.replace('/', '-')} ${className}`} role="img" aria-label={caption}>
+  <span class="e-placeholder__mark" aria-hidden="true"></span>
+  <span class="e-placeholder__caption">{caption}</span>
+</div>
+
+<style>
+  .e-placeholder {
+    position: relative;
+    background:
+      radial-gradient(ellipse at center, rgba(239, 203, 60, 0.08) 0%, transparent 60%),
+      var(--color-navy);
+    color: rgba(251, 250, 246, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-7);
+    text-align: center;
+    overflow: hidden;
+    width: 100%;
+  }
+  .e-placeholder--4-5 { aspect-ratio: 4/5; }
+  .e-placeholder--3-4 { aspect-ratio: 3/4; }
+  .e-placeholder--1-1 { aspect-ratio: 1/1; }
+  .e-placeholder--16-9 { aspect-ratio: 16/9; }
+
+  .e-placeholder__mark {
+    width: 12px;
+    height: 12px;
+    background: var(--color-gold);
+    transform: rotate(45deg);
+    display: block;
+    opacity: 0.7;
+  }
+  .e-placeholder__caption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--fs-body-sm);
+    letter-spacing: 0.01em;
+  }
+</style>

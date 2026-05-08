@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import portrait from '../assets/photos/artisan-portrait.jpeg';
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Anthony Barbieri',
+  jobTitle: 'Artisan, Président de S.A.S. Eurêka',
+  worksFor: { '@id': `${Astro.site}#business` },
+  knowsAbout: ['Pompe à chaleur', 'Climatisation', 'Photovoltaïque', 'Plomberie', 'Rénovation énergétique'],
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'CAP Chauffagiste' },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'BP Froid' },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'QualiPV 36 (CAPEB)' },
+  ],
+};
+
+const qualifications = [
+  { label: 'CAP Chauffagiste', text: 'Maintenance des équipements thermiques individuels.', status: 'Obtenu' },
+  { label: 'BP Froid', text: 'Froid positif, négatif et industriel.', status: 'Obtenu' },
+  { label: 'QualiPV 36 (CAPEB)', text: 'Qualification de référence pour l’installation photovoltaïque.', status: 'Obtenue' },
+  { label: 'QualiPAC', text: 'Qualification pour l’installation des pompes à chaleur.', status: 'En cours' },
+];
+---
+
+<BaseLayout
+  title="L’atelier Eurêka à Aubagne | Anthony Barbieri, artisan certifié"
+  description="L’atelier Eurêka, un seul interlocuteur du devis à la mise en service. Découvrez le parcours et les qualifications d’Anthony Barbieri, artisan basé à Allauch."
+  jsonLd={[personJsonLd]}
+>
+  <Nav />
+  <Breadcrumbs items={[
+    { label: 'Accueil', href: '/' },
+    { label: 'L’atelier' },
+  ]} />
+  <main>
+    <section class="e-pole-hero">
+      <div class="e-container">
+        <div class="e-pole-hero__grid">
+          <div class="e-pole-hero__inner">
+            <span class="e-hero__eyebrow">L’atelier · Anthony Barbieri</span>
+            <h1 class="e-pole-hero__title">
+              Un seul interlocuteur,<br /><em>du devis à la mise en service.</em>
+            </h1>
+            <p class="e-pole-hero__lead">
+              Eurêka, c’est l’atelier d’Anthony Barbieri. Pas d’intermédiaire, pas de sous-traitance non
+              annoncée. Vous parlez à l’artisan qui chiffre, qui installe et qui assure le suivi.
+            </p>
+            <div class="e-hero__actions">
+              <a href="/contact" class="e-btn e-btn--primary e-btn--lg">
+                M’écrire
+                <span class="e-btn__chevron" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+          <figure class="e-pole-hero__visual">
+            <Image
+              src={portrait}
+              alt="Anthony Barbieri, artisan Eurêka, sur un chantier à Marseille"
+              widths={[480, 720, 1024]}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              loading="eager"
+              fetchpriority="high"
+              format="webp"
+              quality={85}
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-section--alt">
+      <div class="e-container e-container--narrow">
+        <header class="e-section-header">
+          <span class="e-section-header__eyebrow">Ma philosophie</span>
+          <h2 class="e-section-header__title">L’artisanat de la rénovation énergétique.</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+        <p class="e-text-paragraph">
+          Eurêka existe pour réconcilier deux choses qu’on présente trop souvent comme opposées :
+          la performance technique des grandes marques (Saunier Duval, Vaillant, Daikin, Mitsubishi, FSI),
+          et l’exigence d’une installation soignée, intégrée, qui respecte l’habitat.
+        </p>
+        <p class="e-text-paragraph">
+          Concrètement, cela veut dire des goulottes limitées au strict nécessaire, des cheminements pensés
+          dès la première visite, un chantier propre et un seul interlocuteur. Une expertise, un devis,
+          une installation. C’est tout. Et c’est déjà beaucoup.
+        </p>
+      </div>
+    </section>
+
+    <section class="e-section">
+      <div class="e-container">
+        <header class="e-section-header">
+          <span class="e-section-header__eyebrow">Qualifications</span>
+          <h2 class="e-section-header__title">Des labels qui engagent.</h2>
+          <p class="e-section-header__subtitle">
+            Certifications obtenues, formations annuelles, statut ambassadeur Saunier Duval et Vaillant.
+            La compétence se vérifie, et se met à jour.
+          </p>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-ledger">
+          <div class="e-ledger__col" style="grid-column: 1 / -1;">
+            <ul class="e-ledger__list">
+              {qualifications.map((q) => (
+                <li class="e-ledger__row">
+                  <div>
+                    <p class="e-ledger__row-label">{q.label}</p>
+                    <p class="e-ledger__row-meta" style="text-align: left;">{q.text}</p>
+                  </div>
+                  <span class={`e-ledger__row-status ${q.status === 'En cours' ? 'is-pending' : ''}`}>
+                    {q.status}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+  <Footer />
+</BaseLayout>

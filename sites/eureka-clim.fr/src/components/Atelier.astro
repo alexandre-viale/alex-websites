@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/photos/artisan-portrait.jpeg';
+---
+
+<section class="e-section e-section--alt">
+  <div class="e-container">
+    <div class="e-atelier">
+      <figure class="e-atelier__portrait">
+        <Image
+          src={portrait}
+          alt="Anthony Barbieri, artisan Eurêka, sur un chantier à Marseille"
+          widths={[320, 480, 720]}
+          sizes="(min-width: 768px) 40vw, 100vw"
+          loading="lazy"
+          format="webp"
+          quality={82}
+        />
+      </figure>
+      <div class="e-atelier__content">
+        <span class="e-section-header__eyebrow">L’atelier</span>
+        <h2 class="e-atelier__title">Un seul interlocuteur, du devis à la mise en service.</h2>
+        <p class="e-atelier__lead">
+          Pas d’intermédiaire, pas de sous-traitance non annoncée. Vous parlez à
+          l’artisan qui chiffre, qui installe et qui assure le suivi.
+        </p>
+        <a href="/atelier" class="e-link">Découvrir l’atelier</a>
+      </div>
+    </div>
+  </div>
+</section>

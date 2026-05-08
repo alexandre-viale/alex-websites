@@ -1,0 +1,68 @@
+---
+import { Thermometer, Snowflake, SunMedium } from 'lucide-astro';
+
+const pillars = [
+  {
+    icon: Thermometer,
+    eyebrow: 'Pôle 1',
+    title: 'Pompe à chaleur',
+    text: 'Saunier Duval et Vaillant. Sept ans d’expérience, statut ambassadeur. Installation, entretien, dépannage.',
+    href: '/pompe-a-chaleur',
+    feature: true,
+  },
+  {
+    icon: Snowflake,
+    eyebrow: 'Pôle 2',
+    title: 'Climatisation',
+    text: 'Multi-marques (Panasonic, Mitsubishi, Daikin, Altech, Midea). Goulottes minimales, intégration soignée.',
+    href: '/climatisation',
+    feature: false,
+  },
+  {
+    icon: SunMedium,
+    eyebrow: 'Pôle 3',
+    title: 'Photovoltaïque',
+    text: 'Solutions solaires en partenariat avec FSI (French Solar Industrie). Certification QualiPV 36.',
+    href: '/photovoltaique',
+    feature: false,
+  },
+];
+
+const featured = pillars.find((p) => p.feature)!;
+const others = pillars.filter((p) => !p.feature);
+---
+
+<section class="e-section">
+  <div class="e-container">
+    <header class="e-section-header e-section-header--centered">
+      <span class="e-section-header__eyebrow">Nos pôles</span>
+      <h2 class="e-section-header__title">Trois métiers, une seule exigence</h2>
+      <p class="e-section-header__subtitle">
+        Pompe à chaleur, climatisation, photovoltaïque : chaque pôle est mené avec
+        le même soin du détail.
+      </p>
+      <hr class="e-section-header__rule" />
+    </header>
+
+    <div class="e-pillars-mosaic">
+      <article class="e-pillar e-pillar--feature">
+        <featured.icon class="e-pillar__icon" size={40} strokeWidth={1.5} />
+        <span class="e-section-header__eyebrow">{featured.eyebrow}</span>
+        <h3 class="e-pillar__title">{featured.title}</h3>
+        <p class="e-pillar__text">{featured.text}</p>
+        <a href={featured.href} class="e-link">Découvrir ce pôle</a>
+      </article>
+      <div class="e-pillars-mosaic__col">
+        {others.map((p) => (
+          <article class="e-pillar e-pillar--compact">
+            <p.icon class="e-pillar__icon" size={28} strokeWidth={1.5} />
+            <span class="e-section-header__eyebrow">{p.eyebrow}</span>
+            <h3 class="e-pillar__title">{p.title}</h3>
+            <p class="e-pillar__text">{p.text}</p>
+            <a href={p.href} class="e-link">Découvrir ce pôle</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Placeholder from '../components/Placeholder.astro';
+
+const services = [
+  { title: 'Étude solaire', text: 'Analyse de l’ensoleillement, dimensionnement de la centrale, simulation de production sur 25 ans, projection des aides applicables.' },
+  { title: 'Installation', text: 'Pose des panneaux, raccordement onduleur, mise en conformité ENEDIS. Travail soigné, intégration au bâti respectée.' },
+  { title: 'Suivi de production', text: 'Application de monitoring, contrôle des performances, maintenance préventive. La production que vous attendez, dans la durée.' },
+];
+
+const faq = [
+  {
+    q: 'Quel est le coût d’une installation photovoltaïque ?',
+    a: 'Une installation résidentielle de 3 kWc démarre autour de 8 000 €, 6 kWc autour de 14 000 €. Les aides peuvent réduire le reste à charge de 30 à 50 %.',
+  },
+  {
+    q: 'Quelles aides sont disponibles ?',
+    a: 'Prime à l’autoconsommation versée sur cinq ans, TVA réduite à 10 %, exonération d’impôt sur le revenu pour les installations < 3 kWc revendus en surplus. Les aides locales (région PACA, communes) peuvent s’ajouter.',
+  },
+  {
+    q: 'Pourquoi un partenariat avec FSI ?',
+    a: 'French Solar Industrie est un fabricant français de panneaux. Ce partenariat me garantit une chaîne d’approvisionnement courte, des produits adaptés au climat méditerranéen et une garantie constructeur claire.',
+  },
+  {
+    q: 'Combien de temps avant un retour sur investissement ?',
+    a: 'En autoconsommation avec revente du surplus, le retour se situe entre 8 et 12 ans selon la consommation du foyer et l’ensoleillement. La durée de vie d’une installation est de 25 à 30 ans.',
+  },
+  {
+    q: 'C’est quoi QualiPV 36 ?',
+    a: 'C’est la qualification de référence pour l’installation photovoltaïque, délivrée par la CAPEB. Elle conditionne l’éligibilité aux aides publiques et atteste du sérieux technique de l’installateur.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Installation de panneaux photovoltaïques',
+  name: 'Photovoltaïque à Aubagne',
+  description: 'Installation et suivi de centrales photovoltaïques en partenariat avec French Solar Industrie. Certifié QualiPV 36 par la CAPEB.',
+  provider: { '@id': `${Astro.site}#business` },
+  areaServed: [
+    { '@type': 'City', name: 'Aubagne' },
+    { '@type': 'City', name: 'Marseille' },
+    { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône' },
+    { '@type': 'AdministrativeArea', name: 'Var' },
+  ],
+  brand: { '@type': 'Brand', name: 'French Solar Industrie (FSI)' },
+};
+---
+
+<BaseLayout
+  title="Photovoltaïque à Aubagne | Eurêka, partenaire FSI et certifié QualiPV 36"
+  description="Installation de panneaux photovoltaïques à Aubagne, Marseille et le Var. Partenariat FSI (French Solar Industrie), certification QualiPV 36, accompagnement complet sur les aides."
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
+  <Nav />
+  <Breadcrumbs items={[
+    { label: 'Accueil', href: '/' },
+    { label: 'Photovoltaïque' },
+  ]} />
+  <main>
+    <section class="e-pole-hero">
+      <div class="e-container">
+        <div class="e-pole-hero__grid">
+          <div class="e-pole-hero__inner">
+            <span class="e-hero__eyebrow">Pôle 3 · Maîtrise du climat</span>
+            <h1 class="e-pole-hero__title">
+              Photovoltaïque à Aubagne,<br /><em>l’énergie qui dure.</em>
+            </h1>
+            <p class="e-pole-hero__lead">
+              Partenaire de French Solar Industrie, certifiés QualiPV 36 par la CAPEB.
+              Étude, installation, suivi de production : un seul interlocuteur sur toute la durée.
+            </p>
+            <div class="e-hero__actions">
+              <a href="/contact" class="e-btn e-btn--primary e-btn--lg">
+                Demander une étude
+                <span class="e-btn__chevron" aria-hidden="true">→</span>
+              </a>
+              <a href="#faq" class="e-btn e-btn--secondary e-btn--lg">Questions fréquentes</a>
+            </div>
+          </div>
+          <figure class="e-pole-hero__visual">
+            <Placeholder caption="Installation photovoltaïque, photo à venir" ratio="3/4" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-section--alt">
+      <div class="e-container">
+        <header class="e-section-header">
+          <span class="e-section-header__eyebrow">Mon approche</span>
+          <h2 class="e-section-header__title">Une centrale solaire bien dimensionnée.</h2>
+          <p class="e-section-header__subtitle">
+            Le solaire a longtemps été desservi par le démarchage agressif et les promesses irréalistes.
+            Mon approche est inverse : étude sérieuse, dimensionnement honnête, projection chiffrée transparente.
+          </p>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-pillars-mosaic">
+          {services.map((s) => (
+            <article class="e-pillar e-pillar--compact">
+              <h3 class="e-pillar__title">{s.title}</h3>
+              <p class="e-pillar__text">{s.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section">
+      <div class="e-container">
+        <div class="e-signature__grid">
+          <div class="e-signature__content">
+            <span class="e-section-header__eyebrow">Partenaire fabricant</span>
+            <h2 class="e-signature__title">French Solar Industrie.</h2>
+            <p class="e-signature__lead">
+              Fabricant français de panneaux photovoltaïques. Ce partenariat me donne un accès direct
+              au constructeur, des produits adaptés au climat méditerranéen et une garantie claire,
+              sans intermédiaire.
+            </p>
+          </div>
+          <figure class="e-signature__visual">
+            <Placeholder caption="Panneaux FSI sur toiture, photo à venir" ratio="4/5" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="e-section e-section--alt">
+      <div class="e-container">
+        <header class="e-section-header e-section-header--centered">
+          <span class="e-section-header__eyebrow">Questions fréquentes</span>
+          <h2 class="e-section-header__title">Photovoltaïque, l’essentiel à savoir.</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-faq">
+          {faq.map(({ q, a }) => (
+            <details class="e-faq__item">
+              <summary class="e-faq__question">{q}</summary>
+              <p class="e-faq__answer">{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section">
+      <div class="e-container">
+        <header class="e-section-header e-section-header--centered">
+          <span class="e-section-header__eyebrow">Voir aussi</span>
+          <h2 class="e-section-header__title">Mes autres pôles</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+        <div class="e-pillars-mosaic">
+          <a href="/pompe-a-chaleur" class="e-pillar e-pillar--compact" style="text-decoration: none;">
+            <h3 class="e-pillar__title">Pompe à chaleur</h3>
+            <p class="e-pillar__text">Saunier Duval & Vaillant, ambassadeur, sept ans d’expérience.</p>
+            <span class="e-link">Découvrir ce pôle</span>
+          </a>
+          <a href="/climatisation" class="e-pillar e-pillar--compact" style="text-decoration: none;">
+            <h3 class="e-pillar__title">Climatisation</h3>
+            <p class="e-pillar__text">Multi-marques, intégration soignée, conseil neutre.</p>
+            <span class="e-link">Découvrir ce pôle</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+  <Footer />
+</BaseLayout>

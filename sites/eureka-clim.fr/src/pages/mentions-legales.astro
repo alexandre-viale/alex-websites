@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="Mentions légales | Eurêka"
+  description="Mentions légales du site Eurêka, S.A.S. basée à Allauch (13190). Éditeur, hébergement, propriété intellectuelle, données personnelles."
+  noindex={false}
+>
+  <Nav />
+  <Breadcrumbs items={[
+    { label: 'Accueil', href: '/' },
+    { label: 'Mentions légales' },
+  ]} />
+  <main>
+    <section class="e-section">
+      <div class="e-container e-container--narrow">
+        <header class="e-section-header">
+          <span class="e-section-header__eyebrow">Informations légales</span>
+          <h1 class="e-section-header__title">Mentions légales</h1>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <h2>Éditeur du site</h2>
+        <p class="e-text-paragraph">
+          <strong>S.A.S.U. Eurêka</strong> (Société par Actions Simplifiée Unipersonnelle)<br />
+          Siège social : 516 Chemin de Saint-Jean, 13190 Allauch<br />
+          Capital social : 1 500,00 €<br />
+          SIRET (siège) : 930 306 386 00010<br />
+          SIREN : 930 306 386<br />
+          RCS Marseille (inscription le 01/07/2024)<br />
+          N° de TVA intracommunautaire : FR56 930 306 386<br />
+          Code APE : 43.22B (Travaux d’installation d’équipements thermiques et de climatisation)<br />
+          Email : <a href="mailto:eureka.climat@gmail.com" class="e-link" style="display: inline;">eureka.climat@gmail.com</a><br />
+          Téléphone : <a href="tel:+33662989858" class="e-link" style="display: inline;">06 62 98 98 58</a><br />
+          Directeur de la publication : Anthony Barbieri (Président)
+        </p>
+
+        <h2>Hébergement</h2>
+        <p class="e-text-paragraph">
+          Le site est hébergé par <strong>Vercel Inc.</strong>, 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis.
+          Site web : <a href="https://vercel.com" class="e-link" style="display: inline;">vercel.com</a>.
+        </p>
+        <p class="e-text-paragraph">
+          Les contenus statiques sont diffusés via le réseau d’edge européen de Vercel
+          (points de présence à Paris, Francfort, Dublin, Amsterdam, etc.) :
+          les pages servies aux visiteurs français le sont depuis l’Union européenne.
+        </p>
+
+        <h2>Conception et réalisation</h2>
+        <p class="e-text-paragraph">
+          Site conçu et réalisé par <a href="https://anvil-studio.fr" class="e-link" style="display: inline;">Anvil Studio</a>,
+          studio de création de sites web sur mesure pour artisans et PME.
+        </p>
+
+        <h2>Propriété intellectuelle</h2>
+        <p class="e-text-paragraph">
+          L’ensemble des éléments du site (textes, images, logo, charte graphique) est la propriété
+          exclusive de S.A.S. Eurêka, sauf mentions contraires. Toute reproduction, représentation
+          ou diffusion sans autorisation préalable est interdite.
+        </p>
+
+        <h2>Données personnelles</h2>
+        <p class="e-text-paragraph">
+          Aucune donnée personnelle n’est collectée à votre insu sur ce site. Les informations
+          que vous transmettez via le formulaire de contact ou par email sont utilisées
+          exclusivement pour répondre à votre demande et ne sont en aucun cas transmises à des tiers.
+        </p>
+        <p class="e-text-paragraph">
+          Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez
+          d’un droit d’accès, de rectification et de suppression de vos données personnelles.
+          Pour exercer ce droit, contactez-nous à <a href="mailto:eureka.climat@gmail.com" class="e-link" style="display: inline;">eureka.climat@gmail.com</a>.
+        </p>
+
+        <h2>Cookies</h2>
+        <p class="e-text-paragraph">
+          Ce site n’utilise aucun cookie de tracking, d’analyse ou de publicité. Aucun consentement
+          n’est requis pour la navigation.
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

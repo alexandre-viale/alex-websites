@@ -1,0 +1,214 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import altechPhoto from '../assets/photos/altech-exterieur.jpeg';
+import daikinPhoto from '../assets/photos/daikin-citronnier.jpeg';
+
+const brands = ['Panasonic', 'Mitsubishi', 'Daikin', 'Altech', 'Midea'];
+
+const services = [
+  { title: 'Installation', text: 'Étude d’intégration dès la première visite. Cheminements pensés, goulottes minimisées, finitions soignées.' },
+  { title: 'Entretien', text: 'Contrôle annuel des unités, nettoyage des filtres, vérification des fluides. Vos performances restent intactes dans le temps.' },
+  { title: 'Dépannage', text: 'Intervention rapide en cas de panne. Pièces multi-marques disponibles, diagnostic précis avant tout devis.' },
+];
+
+const faq = [
+  {
+    q: 'Quelle marque de climatisation choisir ?',
+    a: 'Aucune marque n’est universellement meilleure. Je travaille avec cinq fabricants et choisis selon votre budget, la configuration de votre logement et les performances visées. Ma recommandation est neutre.',
+  },
+  {
+    q: 'Combien coûte une climatisation ?',
+    a: 'Un split réversible pour une pièce démarre autour de 1 500 € pose comprise. Une installation multi-split pour plusieurs pièces oscille entre 4 000 et 9 000 €. La TVA est réduite à 10 % sur la pose dans un logement de plus de deux ans.',
+  },
+  {
+    q: 'L’unité extérieure est-elle bruyante ?',
+    a: 'Les modèles récents tournent autour de 40 à 50 décibels en charge, équivalent à un réfrigérateur. Le placement compte autant que le matériel : je vérifie l’exposition au voisinage avant la pose.',
+  },
+  {
+    q: 'Et l’aspect des goulottes ?',
+    a: 'C’est mon angle. Je limite les goulottes apparentes au strict nécessaire, je suis les arêtes architecturales, et je privilégie toujours l’encastrement quand c’est possible.',
+  },
+  {
+    q: 'Une climatisation chauffe-t-elle aussi ?',
+    a: 'Oui, toutes les climatisations modernes sont réversibles. Elles chauffent en hiver avec un excellent rendement énergétique, ce qui en fait une alternative crédible pour les hivers doux du sud.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Installation, entretien et dépannage de climatisation',
+  name: 'Climatisation à Aubagne',
+  description: 'Installation et entretien de climatisations multi-marques (Panasonic, Mitsubishi, Daikin, Altech, Midea). Intégration soignée, conseil neutre.',
+  provider: { '@id': `${Astro.site}#business` },
+  areaServed: [
+    { '@type': 'City', name: 'Aubagne' },
+    { '@type': 'City', name: 'Marseille' },
+    { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône' },
+    { '@type': 'AdministrativeArea', name: 'Var' },
+  ],
+  brand: brands.map((b) => ({ '@type': 'Brand', name: b })),
+};
+---
+
+<BaseLayout
+  title="Climatisation à Aubagne | Eurêka, multi-marques et intégration soignée"
+  description="Installation, entretien et dépannage de climatisations à Aubagne, Marseille et le Var. Multi-marques (Panasonic, Mitsubishi, Daikin, Altech, Midea), goulottes minimisées, conseil neutre."
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
+  <Nav />
+  <Breadcrumbs items={[
+    { label: 'Accueil', href: '/' },
+    { label: 'Climatisation' },
+  ]} />
+  <main>
+    <section class="e-pole-hero">
+      <div class="e-container">
+        <div class="e-pole-hero__grid">
+          <div class="e-pole-hero__inner">
+            <span class="e-hero__eyebrow">Pôle 2 · Maîtrise du climat</span>
+            <h1 class="e-pole-hero__title">
+              Climatisation à Aubagne,<br /><em>pensée pour disparaître.</em>
+            </h1>
+            <p class="e-pole-hero__lead">
+              Multi-marques, conseil neutre, goulottes limitées au strict nécessaire.
+              Une installation qui se fait oublier, et qu’il ne reste que le confort.
+            </p>
+            <div class="e-hero__actions">
+              <a href="/contact" class="e-btn e-btn--primary e-btn--lg">
+                Demander une étude
+                <span class="e-btn__chevron" aria-hidden="true">→</span>
+              </a>
+              <a href="#faq" class="e-btn e-btn--secondary e-btn--lg">Questions fréquentes</a>
+            </div>
+          </div>
+          <figure class="e-pole-hero__visual">
+            <Image
+              src={daikinPhoto}
+              alt="Console de climatisation Daikin intégrée sous fenêtre cintrée à Marseille"
+              widths={[480, 720, 1024]}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              loading="eager"
+              fetchpriority="high"
+              format="webp"
+              quality={82}
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-section--alt">
+      <div class="e-container">
+        <header class="e-section-header">
+          <span class="e-section-header__eyebrow">Mon approche</span>
+          <h2 class="e-section-header__title">L’esthétique d’une installation n’est pas un détail.</h2>
+          <p class="e-section-header__subtitle">
+            C’est ce qui décide si vous l’oublierez le lendemain de la pose,
+            ou si elle vous gênera dix ans. Mon métier : que la technique se fasse oublier.
+          </p>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-pillars-mosaic">
+          {services.map((s) => (
+            <article class="e-pillar e-pillar--compact">
+              <h3 class="e-pillar__title">{s.title}</h3>
+              <p class="e-pillar__text">{s.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section">
+      <div class="e-container">
+        <div class="e-signature__grid">
+          <div class="e-signature__content">
+            <span class="e-section-header__eyebrow">Marques partenaires</span>
+            <h2 class="e-signature__title">Cinq marques, un seul critère.</h2>
+            <p class="e-signature__lead">
+              Pas de marque imposée. J’installe cinq fabricants et je choisis selon votre budget,
+              la configuration du logement et la performance visée. Mon conseil reste neutre.
+            </p>
+            <ul class="e-signature__list">
+              {brands.map((b) => (
+                <li><span class="e-signature__bullet" aria-hidden="true"></span>{b}</li>
+              ))}
+            </ul>
+          </div>
+          <figure class="e-signature__visual">
+            <Image
+              src={altechPhoto}
+              alt="Unité extérieure de climatisation Altech, fixation murale soignée à Marseille"
+              widths={[400, 600, 900]}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              loading="lazy"
+              format="webp"
+              quality={82}
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="e-section e-section--alt">
+      <div class="e-container">
+        <header class="e-section-header e-section-header--centered">
+          <span class="e-section-header__eyebrow">Questions fréquentes</span>
+          <h2 class="e-section-header__title">Climatisation, l’essentiel à savoir.</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-faq">
+          {faq.map(({ q, a }) => (
+            <details class="e-faq__item">
+              <summary class="e-faq__question">{q}</summary>
+              <p class="e-faq__answer">{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section">
+      <div class="e-container">
+        <header class="e-section-header e-section-header--centered">
+          <span class="e-section-header__eyebrow">Voir aussi</span>
+          <h2 class="e-section-header__title">Mes autres pôles</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+        <div class="e-pillars-mosaic">
+          <a href="/pompe-a-chaleur" class="e-pillar e-pillar--compact" style="text-decoration: none;">
+            <h3 class="e-pillar__title">Pompe à chaleur</h3>
+            <p class="e-pillar__text">Saunier Duval & Vaillant, ambassadeur, sept ans d’expérience.</p>
+            <span class="e-link">Découvrir ce pôle</span>
+          </a>
+          <a href="/photovoltaique" class="e-pillar e-pillar--compact" style="text-decoration: none;">
+            <h3 class="e-pillar__title">Photovoltaïque</h3>
+            <p class="e-pillar__text">Partenariat FSI, certifié QualiPV 36, suivi sur 25 ans.</p>
+            <span class="e-link">Découvrir ce pôle</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { Mail, Phone, MapPin } from 'lucide-astro';
+
+const contactJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact Eurêka',
+  url: new URL('/contact', Astro.site).toString(),
+  mainEntity: { '@id': `${Astro.site}#business` },
+};
+---
+
+<BaseLayout
+  title="Contact | Eurêka, artisan rénovation énergétique à Aubagne"
+  description="Contactez Eurêka pour une étude personnalisée. Pompe à chaleur, climatisation, photovoltaïque à Aubagne, Marseille et le Var. Réponse sous 48 heures."
+  jsonLd={[contactJsonLd]}
+>
+  <Nav />
+  <Breadcrumbs items={[
+    { label: 'Accueil', href: '/' },
+    { label: 'Contact' },
+  ]} />
+  <main>
+    <section class="e-pole-hero">
+      <div class="e-container">
+        <div class="e-pole-hero__inner" style="max-width: 720px; margin-inline: auto; text-align: center; align-items: center;">
+          <span class="e-hero__eyebrow" style="align-self: center;">M’écrire</span>
+          <h1 class="e-pole-hero__title">
+            Étudions ensemble<br /><em>votre projet.</em>
+          </h1>
+          <p class="e-pole-hero__lead" style="text-align: center;">
+            Pompe à chaleur, climatisation, photovoltaïque, plomberie, rénovation.
+            Une seule prise de contact pour démarrer, et je reviens vers vous sous 48 heures.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-section--alt">
+      <div class="e-container">
+        <div class="e-contact">
+          <a href="mailto:eureka.climat@gmail.com" class="e-contact__card">
+            <Mail class="e-contact__icon" size={28} strokeWidth={1.5} />
+            <span class="e-contact__label">Email</span>
+            <span class="e-contact__value">eureka.climat@gmail.com</span>
+            <span class="e-link">M’écrire</span>
+          </a>
+          <a href="tel:+33662989858" class="e-contact__card">
+            <Phone class="e-contact__icon" size={28} strokeWidth={1.5} />
+            <span class="e-contact__label">Téléphone</span>
+            <span class="e-contact__value">06 62 98 98 58</span>
+            <span class="e-contact__meta">Du lundi au vendredi, 8h&ndash;18h</span>
+            <span class="e-link">M’appeler</span>
+          </a>
+          <div class="e-contact__card e-contact__card--static">
+            <MapPin class="e-contact__icon" size={28} strokeWidth={1.5} />
+            <span class="e-contact__label">Atelier</span>
+            <span class="e-contact__value">516 Chemin de Saint-Jean<br />13190 Allauch</span>
+            <span class="e-contact__meta">Bouches-du-Rhône (13) et Var (83)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section">
+      <div class="e-container e-container--narrow" style="text-align: center;">
+        <p class="e-section-header__subtitle" style="margin-inline: auto;">
+          Le formulaire d’étude en ligne arrive prochainement. En attendant, écrivez-moi
+          directement par email ou par téléphone, je traite chaque demande personnellement.
+        </p>
+      </div>
+    </section>
+
+    <Footer />
+  </main>
+</BaseLayout>

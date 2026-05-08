@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Placeholder from '../components/Placeholder.astro';
+
+const couvertures = [
+  {
+    title: 'Pompe à chaleur',
+    text: 'Contrôle annuel obligatoire pour les PAC > 4 kW : pression, étanchéité, performances, nettoyage des unités intérieure et extérieure. Optimisation du COP saison après saison.',
+  },
+  {
+    title: 'Climatisation',
+    text: 'Vérification des unités, contrôle des fluides, nettoyage des filtres et des évaporateurs. Vos performances de chauffe et de refroidissement restent intactes dans le temps.',
+  },
+  {
+    title: 'Photovoltaïque',
+    text: 'Suivi de production via le monitoring constructeur, vérification des connexions, nettoyage des panneaux si pertinent, contrôle de l’onduleur. La production que vous attendez, dans la durée.',
+  },
+];
+
+const benefices = [
+  {
+    title: 'Conformité légale',
+    text: 'Pour les PAC > 4 kW, l’entretien annuel est légalement obligatoire. Le contrat de suivi le couvre, vous gardez l’attestation pour votre assurance.',
+  },
+  {
+    title: 'Dépannage prioritaire',
+    text: 'Sous contrat, vos demandes d’intervention passent en file prioritaire. Pratique en cas de canicule ou de coup de froid imprévu.',
+  },
+  {
+    title: 'Performance préservée',
+    text: 'Une PAC mal entretenue perd jusqu’à 25 % d’efficacité en quelques années. Un suivi régulier, c’est de l’argent économisé sur les factures d’énergie.',
+  },
+  {
+    title: 'Durée de vie allongée',
+    text: 'Les pannes graves sont presque toujours précédées de signes que l’entretien permet de détecter. Une installation suivie tient quinze ans au lieu de huit.',
+  },
+];
+
+const faq = [
+  {
+    q: 'L’entretien annuel d’une pompe à chaleur est-il obligatoire ?',
+    a: 'Oui pour toute PAC dont la puissance dépasse 4 kW. Le décret n° 2020-912 impose un entretien tous les deux ans au minimum, mais un suivi annuel reste vivement recommandé pour préserver les performances et la garantie constructeur.',
+  },
+  {
+    q: 'Combien coûte un contrat de suivi ?',
+    a: 'Le tarif dépend de l’installation et de la fréquence d’intervention. À titre indicatif : autour de 150 à 250 € TTC par an pour une PAC, 100 à 180 € pour une climatisation. Demandez-moi un devis personnalisé pour votre installation.',
+  },
+  {
+    q: 'Puis-je souscrire un contrat sur une installation que vous n’avez pas posée ?',
+    a: 'Oui, sous réserve d’un état des lieux préalable. Je vérifie d’abord que l’installation est en bon état, puis je propose un contrat adapté.',
+  },
+  {
+    q: 'Le contrat couvre-t-il les pièces de rechange ?',
+    a: 'Le contrat de base couvre la main-d’œuvre et la prestation d’entretien. Les pièces de rechange sont facturées en sus, sauf si une formule plus complète est souscrite. On peut adapter le périmètre selon votre besoin.',
+  },
+  {
+    q: 'Que se passe-t-il en cas de panne entre deux visites ?',
+    a: 'Vous bénéficiez d’une intervention prioritaire et d’un tarif préférentiel sur la main-d’œuvre. Le contrat ne couvre pas le coût de la panne elle-même, mais accélère le diagnostic et la résolution.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Contrat d’entretien et de maintenance',
+  name: 'Contrat de suivi à Aubagne',
+  description: 'Maintenance annuelle des pompes à chaleur, climatisations et installations photovoltaïques. Conformité légale, dépannage prioritaire, performance préservée.',
+  provider: { '@id': `${Astro.site}#business` },
+  areaServed: [
+    { '@type': 'City', name: 'Aubagne' },
+    { '@type': 'City', name: 'Marseille' },
+    { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône' },
+    { '@type': 'AdministrativeArea', name: 'Var' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Contrat de suivi à Aubagne | Eurêka, maintenance PAC, climatisation, photovoltaïque"
+  description="Contrat d’entretien et de maintenance pour pompes à chaleur, climatisations et photovoltaïque à Aubagne, Marseille et le Var. Conformité légale, dépannage prioritaire."
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
+  <Nav />
+  <Breadcrumbs items={[
+    { label: 'Accueil', href: '/' },
+    { label: 'Contrat de suivi' },
+  ]} />
+  <main>
+    <section class="e-pole-hero">
+      <div class="e-container">
+        <div class="e-pole-hero__grid">
+          <div class="e-pole-hero__inner">
+            <span class="e-hero__eyebrow">Contrat de suivi · Maîtrise du climat</span>
+            <h1 class="e-pole-hero__title">
+              Pour qu’une installation<br /><em>vieillisse bien.</em>
+            </h1>
+            <p class="e-pole-hero__lead">
+              Un contrat de suivi annuel pour vos pompes à chaleur, climatisations et panneaux
+              photovoltaïques. Conformité légale, dépannage prioritaire, performances préservées
+              dans la durée.
+            </p>
+            <div class="e-hero__actions">
+              <a href="/contact" class="e-btn e-btn--primary e-btn--lg">
+                Demander un devis de suivi
+                <span class="e-btn__chevron" aria-hidden="true">→</span>
+              </a>
+              <a href="#faq" class="e-btn e-btn--secondary e-btn--lg">Questions fréquentes</a>
+            </div>
+          </div>
+          <figure class="e-pole-hero__visual">
+            <Placeholder caption="Maintenance d’installation thermique, photo à venir" ratio="3/4" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-section--alt">
+      <div class="e-container">
+        <header class="e-section-header">
+          <span class="e-section-header__eyebrow">Couverture</span>
+          <h2 class="e-section-header__title">Trois métiers, un même contrat.</h2>
+          <p class="e-section-header__subtitle">
+            Le contrat de suivi peut couvrir un ou plusieurs de vos équipements. La fréquence,
+            les prestations et les pièces couvertes sont définies au cas par cas.
+          </p>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-pillars-mosaic">
+          {couvertures.map((c) => (
+            <article class="e-pillar e-pillar--compact">
+              <h3 class="e-pillar__title">{c.title}</h3>
+              <p class="e-pillar__text">{c.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section">
+      <div class="e-container">
+        <header class="e-section-header">
+          <span class="e-section-header__eyebrow">Pourquoi un contrat</span>
+          <h2 class="e-section-header__title">Quatre raisons d’avoir un suivi.</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-pillars-mosaic">
+          {benefices.map((b) => (
+            <article class="e-pillar e-pillar--compact">
+              <h3 class="e-pillar__title">{b.title}</h3>
+              <p class="e-pillar__text">{b.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="e-section e-section--alt">
+      <div class="e-container">
+        <header class="e-section-header e-section-header--centered">
+          <span class="e-section-header__eyebrow">Questions fréquentes</span>
+          <h2 class="e-section-header__title">Contrat de suivi, l’essentiel à savoir.</h2>
+          <hr class="e-section-header__rule" />
+        </header>
+
+        <div class="e-faq">
+          {faq.map(({ q, a }) => (
+            <details class="e-faq__item">
+              <summary class="e-faq__question">{q}</summary>
+              <p class="e-faq__answer">{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+  <Footer />
+</BaseLayout>
