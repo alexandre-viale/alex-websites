@@ -1,8 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import PrincipleCard from "../components/PrincipleCard.astro";
 import PullQuote from "../components/PullQuote.astro";
+import heroApproche from "../assets/images/hero-approche.jpg";
+import camillePortrait from "../assets/images/camille-portrait.jpg";
 
 const principles = [
   {
@@ -39,7 +42,7 @@ const steps = [
   description="Quatre principes pour concevoir des jardins vivants : biodiversité, plantes natives, gestion de l'eau, design."
 >
   <Hero
-    image="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1920"
+    image={heroApproche}
     alt="Mains plantant une jeune pousse"
     kicker="Méthode et convictions"
     title="Lire le lieu, dessiner avec ce qui existe."
@@ -48,10 +51,12 @@ const steps = [
 
   <section class="r-about container">
     <div class="r-about__media">
-      <img
-        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900"
+      <Image
+        src={camillePortrait}
         alt="Portrait de Camille Marquet, fondatrice de Studio Racine"
         loading="lazy"
+        widths={[400, 800]}
+        sizes="(max-width: 900px) 100vw, 50vw"
       />
     </div>
     <div class="r-about__body">

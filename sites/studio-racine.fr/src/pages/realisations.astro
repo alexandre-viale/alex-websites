@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import RealisationCard from "../components/RealisationCard.astro";
+import heroRealisations from "../assets/images/hero-realisations.jpg";
 
 const items = (await getCollection("realisations"))
   .map((entry) => entry.data)
@@ -13,7 +14,7 @@ const items = (await getCollection("realisations"))
   description="Sélection de jardins, cours et parcs conçus par Studio Racine en région lyonnaise."
 >
   <Hero
-    image="https://images.unsplash.com/photo-1572979416824-1ee06fcd23bf?w=1920"
+    image={heroRealisations}
     alt="Vue panoramique d'un jardin conçu par Studio Racine"
     kicker="Sélection 2022 — 2024"
     title="Huit lieux, huit conversations avec le végétal."

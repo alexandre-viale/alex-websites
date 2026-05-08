@@ -2,13 +2,14 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import ContactForm from "../components/ContactForm.astro";
+import heroContact from "../assets/images/hero-contact.jpg";
 ---
 <BaseLayout
   title="Contact — Studio Racine"
   description="Une première rencontre, sans engagement. Studio Racine, paysagisme contemporain à Lyon."
 >
   <Hero
-    image="https://images.unsplash.com/photo-1444858345648-25c93a48bb96?w=1920"
+    image={heroContact}
     alt="Texture végétale en gros plan"
     kicker="Premier échange"
     title="Parlons de votre lieu."

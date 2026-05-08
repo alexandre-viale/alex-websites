@@ -1,8 +1,11 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import RealisationCard from "../components/RealisationCard.astro";
+import heroAccueil from "../assets/images/hero-accueil.jpg";
+import camillePortrait from "../assets/images/camille-portrait.jpg";
 
 const featured = (await getCollection("realisations"))
   .map((entry) => entry.data)
@@ -14,7 +17,7 @@ const featured = (await getCollection("realisations"))
   description="Studio Racine conçoit des jardins qui s'inscrivent dans le vivant. Conception, aménagement et suivi en région lyonnaise."
 >
   <Hero
-    image="https://images.unsplash.com/photo-1572979416824-1ee06fcd23bf?w=1920"
+    image={heroAccueil}
     alt="Jardin contemporain avec lignes claires et masses végétales"
     kicker="Studio Racine — Lyon"
     title="Concevoir des jardins qui s'inscrivent dans le vivant."
@@ -75,10 +78,12 @@ const featured = (await getCollection("realisations"))
 
   <section class="r-about-preview container">
     <div class="r-about-preview__media">
-      <img
-        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900"
+      <Image
+        src={camillePortrait}
         alt="Camille Marquet, fondatrice de Studio Racine"
         loading="lazy"
+        widths={[400, 800]}
+        sizes="(max-width: 900px) 100vw, 50vw"
       />
     </div>
     <div class="r-about-preview__body">

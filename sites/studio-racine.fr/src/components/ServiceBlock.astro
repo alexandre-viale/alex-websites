@@ -1,18 +1,27 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 interface Props {
   title: string;
   body: string;
   bullets: string[];
-  image: string;
+  image: ImageMetadata | string;
   alt: string;
   side?: "left" | "right";
   index: string;
 }
 const { title, body, bullets, image, alt, side = "left", index } = Astro.props;
+
+const isRemote = typeof image === "string";
 ---
 <section class:list={["r-svc", `is-${side}`]}>
   <figure class="r-svc__media">
-    <img src={image} alt={alt} loading="lazy" decoding="async" />
+    {isRemote ? (
+      <img src={image} alt={alt} loading="lazy" decoding="async" />
+    ) : (
+      <Image src={image} alt={alt} loading="lazy" widths={[400, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
+    )}
   </figure>
   <div class="r-svc__body">
     <p class="r-svc__index">{index}</p>
