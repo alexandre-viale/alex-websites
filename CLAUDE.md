@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this monorepo.
 
 ## What this repo is
 
-`websites-ei` is a **pnpm-workspaces monorepo** (Anvil Studio sites). Each website lives under `sites/<domain>/` and is **visually independent** but shares technical infrastructure (Node version, pnpm setup, future shared utilities). Pushed to `git@github.com:AnvilStudioFrance/alex-websites.git`.
+`websites-ei` is a **pnpm-workspaces monorepo** (Anvil Studio sites). Each website lives under `sites/<domain>/` and is **visually independent** but shares technical infrastructure (Node version, pnpm setup, future shared utilities). Pushed to `git@github.com:alexandre-viale/alex-websites.git`.
 
 ```
 sites/                # one folder per site, each its own package.json
